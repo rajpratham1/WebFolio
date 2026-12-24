@@ -509,8 +509,8 @@ contact = page_hero("Contact", "Share your brief and get a clear plan.",
         <div class="step" style="padding:1rem"><strong style="color:var(--text)">Kickoff</strong><p style="margin:0">Milestone-based production begins.</p></div>
       </div></div>
   </div>
-  <form id="contactForm" class="panel form reveal" action="https://formsubmit.co/{EMAIL}" method="POST" novalidate>
-    <input type="hidden" name="_captcha" value="false"><input type="hidden" name="_subject" value="New WebFolio project enquiry">
+  <form id="contactForm" class="panel form reveal" action="https://api.web3forms.com/submit" method="POST" novalidate>
+    <input type="hidden" name="access_key" value="a02e121f-3104-4855-96ea-cebf21f80855"><input type="hidden" name="subject" value="New WebFolio project enquiry">
     <input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="{BASE}thank-you.html">
     <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" required autocomplete="name" placeholder="Your name"></div>

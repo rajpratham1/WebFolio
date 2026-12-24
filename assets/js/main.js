@@ -207,12 +207,22 @@
         '',
         'Details: ' + (data.message || '')
       ].filter(Boolean).join('\n');
-      /* Background email copy — fire and forget, never blocks the visitor. */
+      /* Background email copy via Web3Forms (seconds, not FormSubmit's ~80s).
+         Fire and forget — never blocks the visitor. */
       try {
-        fetch('https://formsubmit.co/ajax/' + EMAIL, {
+        fetch('https://api.web3forms.com/submit', {
           method: 'POST', keepalive: true,
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(data)
+          body: JSON.stringify({
+            access_key: 'a02e121f-3104-4855-96ea-cebf21f80855',
+            subject: 'New WebFolio project enquiry',
+            from_name: 'WebFolio Website',
+            replyto: data.email || '',
+            name: data.name || '', email: data.email || '', phone: data.phone || '',
+            business_type: data.business_type || '', service: data.service || '',
+            budget_range: data.budget_range || '', preferred_timeline: data.preferred_timeline || '',
+            message: data.message || ''
+          })
         }).catch(() => {});
       } catch (_) {}
       track('contact_submit');
