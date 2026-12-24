@@ -23,7 +23,7 @@ NAV = [("index.html", "Home"), ("services.html", "Services"), ("work.html", "Wor
 def head(title, desc, path, schema=None, noindex=False):
     url = BASE + ("" if path == "index.html" else path)
     og = BASE + "assets/img/og-image.png"
-    robots = "noindex, follow" if noindex else "index, follow, max-image-preview:large"
+    robots = "noindex, follow" if noindex else "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     ld = [{"@context": "https://schema.org", "@type": "Organization", "name": "WebFolio Studio",
            "url": BASE, "email": EMAIL, "telephone": PHONE,
            "logo": BASE + "assets/logo/webfolio-mark.svg",
@@ -36,6 +36,9 @@ def head(title, desc, path, schema=None, noindex=False):
                             "contactType": "sales", "areaServed": "IN",
                             "availableLanguage": ["Hindi", "English"]},
            "sameAs": ["https://github.com/rajpratham1"]}]
+    ld.append({"@context": "https://schema.org", "@type": "WebSite", "name": "WebFolio",
+               "url": BASE, "inLanguage": "en-IN",
+               "publisher": {"@type": "Organization", "name": "WebFolio Studio", "email": EMAIL}})
     if schema: ld.extend(schema if isinstance(schema, list) else [schema])
     t = html.escape(title, quote=True); d = html.escape(desc, quote=True)
     return f'''<!DOCTYPE html>
@@ -399,7 +402,7 @@ pricing = page_hero("Pricing", "Fair, consultation-first pricing.",
 {cta_band("Get a clear quote for your project", "Share your requirement and budget range. We’ll reply with a practical recommendation — not a generic package.", "Request a quote")}
 '''
 build("pricing.html", "Pricing — Transparent, Consultation-First | WebFolio",
-      "Starter, Growth and Pro website and app packages with transparent, consultation-first pricing. No hidden charges.", pricing)
+      "Starter, Growth and Pro website and app packages with transparent pricing, including medical store and pharmacy websites for the UP FSDA rule. No hidden charges.", pricing)
 
 # ───────────────────────── ABOUT ─────────────────────────
 about = page_hero("About us", "Engineering mindset with design discipline.",
@@ -533,7 +536,7 @@ contact = page_hero("Contact", "Share your brief and get a clear plan.",
 </div></section>
 '''
 build("contact.html", "Contact & Start a Project | WebFolio",
-      "Contact WebFolio for website development, Android apps or maintenance. Send a brief and get a clear plan within 24 hours.", contact)
+      "Contact WebFolio for website development, medical store and pharmacy websites (UP FSDA rule ready), Android apps or maintenance. Get a clear plan within 24 hours.", contact)
 
 # ───────────────────────── INTENT LANDING PAGES ─────────────────────────
 def landing(name, title, desc, eyebrow, h1, lead, why, items, faq_pairs):
@@ -549,7 +552,7 @@ def landing(name, title, desc, eyebrow, h1, lead, why, items, faq_pairs):
     build(name, title, desc, body, active="services.html", prio="0.7")
 
 landing("website-development.html", "Website Development Services | WebFolio",
-  "Responsive, fast, conversion-focused website development for businesses that want measurable growth.",
+  "Responsive, fast, conversion-focused website development for businesses, including medical store and pharmacy websites built to the Uttar Pradesh FSDA website rule — drug licence, pharmacist and weekly stock details.",
   "Website development", "Websites built with clear business intent.",
   "We build responsive, fast, conversion-focused websites for businesses that want measurable growth — from compact landing pages to multi-page platforms.",
   ["A website is often the first impression customers get. We structure every page around one goal: helping visitors take action.",
