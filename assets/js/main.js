@@ -3,7 +3,7 @@
   const doc = document;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const track = (name, params = {}) => { if (typeof window.gtag === 'function') window.gtag('event', name, params); };
-  const EMAIL = 'shrivastavapratham40@gmail.com';
+  const EMAIL = 'webfolio.page1@gmail.com';
 
   /* Theme follows the OS until the visitor chooses a preference. */
   const root = doc.documentElement;

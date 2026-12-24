@@ -8,7 +8,7 @@ schema. The generated .html files are committed, so GitHub Pages needs no build.
 import os, json, html
 
 BASE = "https://webfolio.page/"
-EMAIL = "shrivastavapratham40@gmail.com"
+EMAIL = "webfolio.page1@gmail.com"
 PHONE = "+91-6200892887"
 PHONE_TEL = "+916200892887"
 WA = "https://wa.me/916200892887"
@@ -49,10 +49,13 @@ def head(title, desc, path, schema=None, noindex=False):
 <meta name="author" content="WebFolio Studio">
 <meta name="theme-color" content="#070b16">
 <link rel="canonical" href="{url}">
+<link rel="alternate" hreflang="en-IN" href="{url}"><link rel="alternate" hreflang="x-default" href="{url}">
+<meta name="geo.region" content="IN"><meta name="geo.placename" content="Bihar, Uttar Pradesh">
+<meta name="keywords" content="medical store website, pharmacy website, website development Bihar, website development Uttar Pradesh, Champaran, Sugauli, Motihari, Bettiah, Narkatiaganj, Muzaffarpur, Android app development, WebFolio">
 <meta property="og:type" content="website"><meta property="og:locale" content="en_IN">
 <meta property="og:site_name" content="WebFolio"><meta property="og:title" content="{t}">
 <meta property="og:description" content="{d}"><meta property="og:url" content="{url}">
-<meta property="og:image" content="{og}">
+<meta property="og:image" content="{og}"><meta property="og:image:alt" content="WebFolio — website and Android app development studio">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}">
 <meta name="twitter:description" content="{d}"><meta name="twitter:image" content="{og}">
 <link rel="icon" type="image/svg+xml" href="assets/logo/webfolio-mark.svg">
