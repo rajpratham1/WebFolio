@@ -177,32 +177,49 @@
     }).catch(() => {});
   }
 
-  /* Contact form */
+  /* Contact form — instant WhatsApp handoff + background email copy.
+     FormSubmit's ajax endpoint can take over a minute to respond, so we never
+     block the visitor on it: WhatsApp opens immediately with the full brief
+     prefilled, and the email copy is sent in the background with keepalive. */
   const form = doc.getElementById('contactForm');
   if (form) {
     const status = doc.getElementById('formStatus');
     const btn = form.querySelector('button[type="submit"]');
     const say = (msg, cls) => { status.textContent = msg; status.className = 'status ' + (cls || ''); };
     form.addEventListener('input', (e) => e.target.checkValidity() && e.target.removeAttribute('aria-invalid'));
-    form.addEventListener('submit', async (e) => {
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
       const bad = [...form.elements].filter((f) => f.willValidate && !f.checkValidity());
       bad.forEach((f) => f.setAttribute('aria-invalid', 'true'));
       if (bad.length) { bad[0].focus(); say('Please complete the highlighted fields.', 'err'); return; }
-      if (location.protocol === 'file:') { say('Open the site through a local server (python -m http.server) to test the form.', 'err'); return; }
-      const label = btn.textContent; btn.disabled = true; btn.textContent = 'Sending…'; say('Sending your message…');
+      const data = Object.fromEntries(new FormData(form));
+      if (data._honey) { say('Thank you — message received.', 'ok'); return; } /* spam trap */
+      const lines = [
+        'Namaste WebFolio, main website/app ke baare me baat karna chahta hoon.',
+        '',
+        'Naam: ' + (data.name || ''),
+        'Email: ' + (data.email || ''),
+        data.phone ? 'Phone: ' + data.phone : '',
+        'Business type: ' + (data.business_type || ''),
+        'Service: ' + (data.service || ''),
+        'Budget: ' + (data.budget_range || ''),
+        'Timeline: ' + (data.preferred_timeline || ''),
+        '',
+        'Details: ' + (data.message || '')
+      ].filter(Boolean).join('\n');
+      /* Background email copy — fire and forget, never blocks the visitor. */
       try {
-        const res = await fetch('https://formsubmit.co/ajax/' + EMAIL, {
-          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(Object.fromEntries(new FormData(form)))
-        });
-        const out = await res.json().catch(() => ({}));
-        if (res.ok && out.success !== 'false') { track('contact_submit'); location.href = 'thank-you.html'; return; }
-        say('Could not send right now. Please use WhatsApp or email instead.', 'err');
-      } catch (_) {
-        form.submit(); return; /* fall back to normal POST */
-      }
-      btn.disabled = false; btn.textContent = label;
+        fetch('https://formsubmit.co/ajax/' + EMAIL, {
+          method: 'POST', keepalive: true,
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data)
+        }).catch(() => {});
+      } catch (_) {}
+      track('contact_submit');
+      btn.disabled = true; btn.textContent = 'WhatsApp khul raha hai…';
+      say('WhatsApp khul gaya hai — wahan bas Send dabayein, aapka message turant pahunch jayega. Email copy bhi bhej di gayi hai.', 'ok');
+      window.open('https://wa.me/916200892887?text=' + encodeURIComponent(lines), '_blank', 'noopener');
+      setTimeout(() => { btn.disabled = false; btn.textContent = 'Send message'; }, 3000);
     });
   }
 
