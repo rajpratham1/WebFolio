@@ -64,7 +64,7 @@ def head(title, desc, path, schema=None, noindex=False):
 <link rel="icon" type="image/svg+xml" href="assets/logo/webfolio-mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261224b">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 {f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GA_ID}");</script>' if GA_ID != "G-XXXXXXXXXX" else ""}
 </head>
