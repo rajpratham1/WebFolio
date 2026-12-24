@@ -188,10 +188,10 @@ home = f'''
   <article class="card medical-banner reveal">
     <div>
       <span class="eyebrow">Medical store / pharmacy website</span>
-      <h2>Medical dukaan ki website banwani hai?</h2>
-      <p>Uttar Pradesh me FSDA ke reported naye rule ke hisaab se medical stores ko licence, pharmacist aur stock ki jaankari website par dikhani hai. Bihar — Champaran, Sugauli, Motihari, Bettiah, Narkatiaganj, Muzaffarpur — aur UP ke medical shopkeepers ke liye hum ready-to-launch pharmacy website banate hain: drug licence, pharmacist photo, weekly stock update aur counter ke liye QR code ke saath.</p>
+      <h2>Need a website for your medical store?</h2>
+      <p>Under the reported UP FSDA rule, medical stores in Uttar Pradesh must publish their licence, pharmacist and stock details on a public website. We build ready-to-launch pharmacy websites for medical shopkeepers across Uttar Pradesh and Bihar — including Champaran, Sugauli, Motihari, Bettiah, Narkatiaganj and Muzaffarpur — with drug licence details, pharmacist profile, weekly stock updates and a counter QR code.</p>
     </div>
-    <div class="btn-row"><a class="btn" href="medical-store-website.html">Medical website dekhein</a><a class="btn ghost" href="{WA}?text=Namaste%2C%20mujhe%20apni%20medical%20dukaan%20ke%20liye%20website%20banwani%20hai" target="_blank" rel="noopener noreferrer">WhatsApp par baat karein</a></div>
+    <div class="btn-row"><a class="btn" href="medical-store-website.html">Explore medical websites</a><a class="btn ghost" href="{WA}?text=Hello%20WebFolio%2C%20I%20need%20a%20website%20for%20my%20medical%20store" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></div>
   </article>
 </div></section>
 
@@ -267,7 +267,7 @@ home = f'''
 {cta_band()}
 '''
 build("index.html", "WebFolio — Medical Store Website & Website Development | Bihar, UP",
-      "Medical store aur pharmacy website banwayein — UP FSDA rule checklist, drug licence, pharmacist aur weekly stock update ke saath. Champaran, Sugauli, Motihari, Bettiah, Muzaffarpur, Bihar aur Uttar Pradesh me service. Website aur Android app development bhi.",
+      "Medical store and pharmacy websites built to the UP FSDA rule checklist — drug licence, pharmacist profile and weekly stock updates. Serving Champaran, Sugauli, Motihari, Bettiah, Muzaffarpur, Bihar and Uttar Pradesh, plus website and Android app development.",
       home, prio="1.0")
 
 # ───────────────────────── SERVICES ─────────────────────────
@@ -322,7 +322,7 @@ services = page_hero("Services", "From fast landing pages to full business platf
 {cta_band()}
 '''
 build("services.html", "Services — Medical Store Website, Websites & Apps | WebFolio",
-      "Medical store/pharmacy website, website development, Android apps aur maintenance — Bihar (Champaran, Motihari, Bettiah, Muzaffarpur) aur Uttar Pradesh ke liye. Process, included items aur support levels dekhein.",
+      "Medical store and pharmacy websites, website development, Android apps and maintenance for Bihar (Champaran, Motihari, Bettiah, Muzaffarpur) and Uttar Pradesh. See the process, inclusions and support levels.",
       services, prio="0.9", schema={"@context":"https://schema.org","@type":"Service","name":"Website and Android app development","provider":{"@type":"Organization","name":"WebFolio Studio"},"areaServed":["Bihar","Uttar Pradesh","India"],"serviceType":["Medical store website development","Pharmacy website development","Website development","Android app development","Website maintenance"]})
 
 # ───────────────────────── WORK ─────────────────────────
@@ -388,7 +388,7 @@ pricing = page_hero("Pricing", "Fair, consultation-first pricing.",
   {head_block("Project types", "What we build")}
   <div class="grid g3">
     {card("👤", "Portfolio websites", "Personal portfolios, creator profiles and resume sites.")}
-    {card("💊", "Medical store websites", "Drug licence, pharmacist, weekly stock update aur counter QR ke saath pharmacy website.", '<p style="margin-top:1rem"><a href="medical-store-website.html">Medical website page →</a></p>')}
+    {card("💊", "Medical store websites", "Pharmacy websites with drug licence details, pharmacist profile, weekly stock updates and a counter QR code.", '<p style="margin-top:1rem"><a href="medical-store-website.html">Medical website page →</a></p>')}
     {card("🏥", "Hospital &amp; clinic sites", "Doctor profiles, appointment sections and patient information.")}
     {card("🏢", "Business &amp; startup sites", "Company profiles, lead generation and service funnels.")}
     {card("🎓", "School &amp; institute sites", "Admissions, announcements and faculty sections.")}
@@ -565,7 +565,7 @@ landing("website-development.html", "Website Development Services | WebFolio",
   ["A website is often the first impression customers get. We structure every page around one goal: helping visitors take action.",
    "Fast load times, clean hierarchy and mobile-first layouts keep people engaged — and help you rank."],
   ["Custom, brand-matched design", "Responsive on every device", "SEO metadata, schema and sitemap", "Forms, WhatsApp and call actions", "Performance and accessibility QA", "Handoff and launch support"],
-  [("How long does it take?", "Landing pages: 7–10 days. Multi-page sites: 2–4 weeks."), ("Can you redesign my current site?", "Yes — we can restructure content, improve speed and refresh the design."), ("Medical store ki website bhi banate hain?", "Haan — UP FSDA rule checklist ke saath pharmacy website ke liye hamara medical store website page dekhein: medical-store-website.html")])
+  [("How long does it take?", "Landing pages: 7–10 days. Multi-page sites: 2–4 weeks."), ("Can you redesign my current site?", "Yes — we can restructure content, improve speed and refresh the design."), ("Do you build medical store websites?", "Yes — see our medical store website page for pharmacy websites built to the UP FSDA rule checklist: medical-store-website.html")])
 landing("android-app-development.html", "Android App Development (APK) | WebFolio",
   "Reliable, user-friendly Android APK apps — service workflows, dashboards and business tools.",
   "Android app development", "Android apps people actually enjoy using.",
@@ -585,65 +585,65 @@ landing("maintenance-support.html", "Website Maintenance & Support | WebFolio",
 
 
 # ───────────────────────── MEDICAL STORE WEBSITE (SEO LANDING) ─────────────────────────
-WA_MEDICAL = WA + "?text=Namaste%2C%20mujhe%20apni%20medical%20dukaan%20ke%20liye%20website%20banwani%20hai.%20Meri%20dukaan%20ka%20naam%20aur%20shahar%3A%20"
+WA_MEDICAL = WA + "?text=Hello%20WebFolio%2C%20I%20need%20a%20website%20for%20my%20medical%20store.%20Store%20name%20and%20city%3A%20"
 medical_faq = [
- ("UP me medical store ko website kyun chahiye?",
-  "Reports ke hisaab se Uttar Pradesh FSDA ke October 2026 ke order (circular FSDA/OC/2026-27/3208) ke baad 1 November 2026 se retail aur hospital pharmacies ko public website par drug licence, pharmacist aur stock ki jaankari dikhani hai, aur counter par website ka address/QR lagana hai. Exact requirement apne district drug inspector se confirm karein — hum website usi checklist ke hisaab se banate hain."),
- ("Medical website par kya-kya dikhana hota hai?",
-  "Pharmacy ka naam (licence wala), drug licence number aur licence holder, dukaan ka licensed address, registered pharmacist ka naam, registration number aur photo, aur har hafte update hone wali medicine stock list. Hospital pharmacy ke liye manufacturer, generic naam aur price details bhi lag sakte hain."),
- ("Main Bihar se hoon — Sugauli, Motihari ya Bettiah — kya mere liye bhi website faydemand hai?",
-  "Haan. Bihar me ye UP wala rule lagu nahi bataya gaya hai, lekin website se customer ko aapki dukaan, timing, location aur stock ki sahi jaankari milti hai, Google par dukaan dikhti hai aur WhatsApp/call ek tap me ho jata hai. Hum Champaran, Sugauli, Motihari, Bettiah, Narkatiaganj, Muzaffarpur aur poore Bihar ke medical shopkeepers ke liye website banate hain."),
- ("Website banne me kitna time lagega aur kya documents chahiye?",
-  "Aam taur par 7–10 din me launch ho jata hai. Aapko bas drug licence ki copy/photo, pharmacist ka naam, registration number aur photo, dukaan ka address, timing aur stock list deni hai — baaki design, setup aur QR poster hum bana dete hain."),
- ("Stock har hafte update kaise hoga?",
-  "Hum stock page ko aasan format me banate hain taaki update jaldi ho. Chahein to maintenance plan me hum weekly stock update bhi sambhal lete hain, taaki website par hamesha taaza jaankari aur update ki date dikhe."),
- ("Kya website se online dawai bech sakte hain?",
-  "Ye website jaankari dikhane ke liye hai — licence, pharmacist aur stock transparency ke liye. Online medicine sale ke apne alag niyam hain; hum bina sahi licence/process ke online sale ka vaada nahi karte. Customer website se call ya WhatsApp karke dukaan se sampark kar sakta hai."),
- ("Price kitna hoga?",
-  "Price pages aur features par nirbhar karta hai. Pricing page par packages dekhein, ya WhatsApp par dukaan ka naam aur shahar bhejein — hum saaf quote denge, koi hidden charge nahi."),
+ ("Why does a medical store in Uttar Pradesh need a website?",
+  "According to published reports, an October 2026 order from the Uttar Pradesh Food Safety and Drug Administration (FSDA), circular FSDA/OC/2026-27/3208, requires retail and hospital pharmacies to publish their licence, pharmacist and stock details on a public website from 1 November 2026, with the website address and a QR code displayed at the billing counter. Please confirm the exact requirement with your district drug inspector — we build your website to that checklist."),
+ ("What must a pharmacy website display?",
+  "The pharmacy name exactly as on the drug licence, drug licence numbers and licence holder, the licensed premises address, the registered pharmacist's name, State Pharmacy Council registration number and photo, and a medicine stock list updated at least once a week. Hospital pharmacies may also need manufacturer, generic name and price details for each medicine."),
+ ("I am in Bihar — Sugauli, Motihari or Bettiah. Is a website useful for me?",
+  "Yes. The UP rule is not reported to apply in Bihar, but a website still helps customers find your store, timings, location and stock information on Google, and contact you on WhatsApp or call in one tap. We build medical store websites for shopkeepers across Champaran, Sugauli, Motihari, Bettiah, Narkatiaganj, Muzaffarpur and the rest of Bihar."),
+ ("How long does it take, and what documents do you need?",
+  "Most medical store websites launch within 7–10 days. You only need to share a copy or photo of your drug licence, the pharmacist's name, registration number and photo, your store address and timings, and your stock list. We handle the design, setup and counter QR poster."),
+ ("How will the weekly stock update work?",
+  "We build the stock page in a simple format so updates are quick, with the last-updated date clearly shown. With a maintenance plan, we can also handle the weekly stock update for you."),
+ ("Can I sell medicines online through this website?",
+  "This website is for publishing information — licence, pharmacist and stock transparency. Online medicine sales follow separate rules, and we do not promise online sales without the correct licence and process. Customers can call or message your store on WhatsApp from the website."),
+ ("How much does a medical store website cost?",
+  "Pricing depends on the pages and features you need. See our pricing page for packages, or send your store name and city on WhatsApp for a clear quote with no hidden charges."),
 ]
 medical_body = page_hero("Medical store website · Pharmacy website",
-  "Medical dukaan ki website — UP rule ke hisaab se, Bihar ke liye bhi ready.",
-  "Dawai ki dukaan / medical store ke liye professional website banwayein: drug licence, registered pharmacist, weekly stock update, Google Maps, call aur WhatsApp button, aur billing counter ke liye QR code poster — sab ek jagah. Uttar Pradesh aur Bihar (Champaran, Sugauli, Motihari, Bettiah, Narkatiaganj, Muzaffarpur) ke medical shopkeepers ke liye.") + f"""
+  "A medical store website built for the UP rule — and ready for Bihar.",
+  "Get a professional website for your pharmacy or medical store: drug licence details, registered pharmacist profile, weekly stock updates, Google Maps, call and WhatsApp buttons, and a QR code poster for your billing counter. Built for medical shopkeepers in Uttar Pradesh and Bihar, including Champaran, Sugauli, Motihari, Bettiah, Narkatiaganj and Muzaffarpur.") + f"""
 <section class="section"><div class="wrap">
-  <div class="btn-row" style="margin-bottom:2rem"><a class="btn" href="{WA_MEDICAL}" target="_blank" rel="noopener noreferrer">WhatsApp par website banwayein</a><a class="btn ghost" href="tel:{PHONE_TEL}">Call karein {PHONE}</a><a class="btn ghost" href="pricing.html">Pricing dekhein</a></div>
-  {{head_block("UP FSDA rule", "Uttar Pradesh me medical shop website kyun zaroori ho gayi hai", "Reports ke mutabiq UP Food Safety and Drug Administration (FSDA) ne October 2026 me order diya ki retail aur hospital pharmacies 1 November 2026 se apni jaankari public website par dikhayein. Iska maksad transparency hai — customer aur drug inspector phone se hi licence, pharmacist aur stock check kar sakein. Exact circular apne district drug inspector se zaroor confirm karein.")}}
+  <div class="btn-row" style="margin-bottom:2rem"><a class="btn" href="{WA_MEDICAL}" target="_blank" rel="noopener noreferrer">Start on WhatsApp</a><a class="btn ghost" href="tel:{PHONE_TEL}">Call {PHONE}</a><a class="btn ghost" href="pricing.html">See pricing</a></div>
+  {{head_block("The UP FSDA rule", "Why medical shops in Uttar Pradesh now need a website", "Reports say the UP Food Safety and Drug Administration (FSDA) directed retail and hospital pharmacies in October 2026 to publish key details on a public website from 1 November 2026. The goal is transparency: customers and drug inspectors should be able to verify the licence, pharmacist and stock from a phone. Always confirm the exact circular with your district drug inspector.")}}
   <div class="grid g3">
-    {{card("🪪", "Drug licence details", "Pharmacy ka naam, drug licence number (Form 20/21), licence holder aur licensed premises ka poora address — licence par likhe naam ke hisaab se.")}}
-    {{card("👨‍⚕️", "Registered pharmacist", "Pharmacist ka naam, State Pharmacy Council registration number aur photo, taaki customer ko bharosa ho ki dukaan par registered pharmacist hai.")}}
-    {{card("💊", "Weekly stock update", "Kaun si dawai stock me hai, iski list har hafte update — website par last update ki date ke saath. Hospital pharmacy ke liye manufacturer, generic naam aur price bhi.")}}
-    {{card("🔳", "Counter par QR code", "Billing counter par website ka address aur QR code poster, jise scan karke customer seedha aapki website khol sake. Poster hum design karke dete hain.")}}
-    {{card("📍", "Location, timing, call", "Google Maps location, dukaan khulne ka samay, ek-tap call aur WhatsApp — customer ko dukaan tak pahunchna aasan.")}}
-    {{card("🔎", "Google par dikhai de", "Sahi title, description aur local SEO setup, taaki jab koi apne shahar me medical store ya dawai ki dukaan search kare to aapki dukaan milne ke chance badhein.")}}
+    {{card("🪪", "Drug licence details", "Pharmacy name, drug licence numbers (Form 20/21), licence holder and the full licensed premises address — exactly as they appear on your licence.")}}
+    {{card("👨‍⚕️", "Registered pharmacist", "The pharmacist's name, State Pharmacy Council registration number and photo, so customers can trust that a registered pharmacist serves your store.")}}
+    {{card("💊", "Weekly stock updates", "A clear list of medicines in stock, updated at least once a week with the last-updated date shown. Hospital pharmacies can add manufacturer, generic name and prices.")}}
+    {{card("🔳", "Counter QR code", "A printed poster for your billing counter with your website address and QR code. Customers scan it and your website opens instantly. We design the poster for you.")}}
+    {{card("📍", "Location, timings, contact", "Google Maps location, opening hours, one-tap calling and WhatsApp, so customers can reach your store without friction.")}}
+    {{card("🔎", "Found on Google", "Clean titles, descriptions and local SEO setup, so when someone searches for a medical store or pharmacy in your city, your store has a strong chance to appear.")}}
   </div>
 </div></section>
 
 <section class="section"><div class="wrap split">
   <div class="reveal">
-    <span class="eyebrow">Bihar ke medical shopkeepers ke liye</span>
-    <h2>Champaran se Muzaffarpur tak — aapki dukaan, ab online bhi.</h2>
-    <p>Hum khud Champaran, Bihar se hain. Sugauli, Motihari, Bettiah, Narkatiaganj, Muzaffarpur ya Bihar ke kisi bhi shahar ki medical dukaan ho — website se customer ko stock, timing aur location ki sahi jaankari milegi, aur aapki dukaan Google search me dikhegi. UP ke liye jo checklist hai, wahi professional setup Bihar ki dukaan ko bhi bharosa aur pehchan deta hai.</p>
-    {{ticks(["Hindi + English dono me aasan jaankari", "Mobile par fast khulne wali website", "WhatsApp par stock poochhne ka seedha button", "Weekly stock update ke liye maintenance support"])}}
+    <span class="eyebrow">For medical shopkeepers in Bihar</span>
+    <h2>From Champaran to Muzaffarpur — your store, now online too.</h2>
+    <p>We are from Champaran, Bihar ourselves. Whether your medical store is in Sugauli, Motihari, Bettiah, Narkatiaganj, Muzaffarpur or anywhere else in Bihar, a website gives customers accurate stock, timing and location information — and helps your store appear in Google search. The same professional setup built for the UP checklist gives a Bihar store trust and visibility.</p>
+    {{ticks(["Clear, professional English content", "Fast loading on every mobile phone", "Direct WhatsApp button for stock enquiries", "Maintenance support for weekly stock updates"])}}
   </div>
-  <div class="panel reveal"><h3>Website banwane ke liye bas ye bhejein</h3>
-    {{ticks(["Drug licence ki photo/copy", "Pharmacist ka naam, registration number aur photo", "Dukaan ka naam, address aur timing", "Stock list (Excel/photo — jaise bhi ho)", "Phone/WhatsApp number"])}}
-    <div class="btn-row"><a class="btn" href="{WA_MEDICAL}" target="_blank" rel="noopener noreferrer">WhatsApp par bhejein</a></div>
-    <p style="margin-top:1rem">Aam taur par 7–10 din me website live ho jati hai. Pehle baat karein, phir faisla — koi hidden charge nahi.</p>
+  <div class="panel reveal"><h3>All we need from you</h3>
+    {{ticks(["A photo or copy of your drug licence", "Pharmacist name, registration number and photo", "Store name, address and opening hours", "Your stock list — spreadsheet or photo, either works", "Your phone / WhatsApp number"])}}
+    <div class="btn-row"><a class="btn" href="{WA_MEDICAL}" target="_blank" rel="noopener noreferrer">Send on WhatsApp</a></div>
+    <p style="margin-top:1rem">Most websites go live within 7–10 days. Talk first, decide later — no hidden charges.</p>
   </div>
 </div></section>
 
 <section class="section"><div class="wrap">
-  {{head_block("Process", "Teen aasan steps me website live", "", True)}}
+  {{head_block("Process", "Live in three simple steps", "", True)}}
   <div class="steps">
-    <div class="step reveal"><h3>1. Details bhejein</h3><p>WhatsApp par licence, pharmacist aur dukaan ki jaankari bhejein.</p></div>
-    <div class="step reveal"><h3>2. Hum banate hain</h3><p>Design, stock page, Maps, WhatsApp button aur QR poster taiyaar.</p></div>
-    <div class="step reveal"><h3>3. Live + update</h3><p>Website live, counter par QR lagayein, weekly stock update chalta rahe.</p></div>
+    <div class="step reveal"><h3>1. Share your details</h3><p>Send your licence, pharmacist and store information on WhatsApp.</p></div>
+    <div class="step reveal"><h3>2. We build it</h3><p>Design, stock page, Maps, WhatsApp button and QR poster, ready to launch.</p></div>
+    <div class="step reveal"><h3>3. Go live and stay updated</h3><p>Your website goes live, the QR poster goes on your counter, and weekly stock updates keep it current.</p></div>
   </div>
 </div></section>
 
-<section class="section"><div class="wrap">{{head_block("Sawaal-jawaab", "Medical website ke baare me aam sawaal", "", True)}}
+<section class="section"><div class="wrap">{{head_block("Questions", "Common questions about medical store websites", "", True)}}
 <div class="faq reveal">{{''.join(f"<details><summary>{{q}}</summary><p>{{a}}</p></details>" for q, a in medical_faq)}}</div></div></section>
-{{cta_band("Apni medical dukaan ki website aaj hi shuru karein", "WhatsApp par dukaan ka naam aur shahar bhejein — hum checklist, time aur saaf price bata denge.", "WhatsApp karein")}}
+{{cta_band("Start your medical store website today", "Send your store name and city on WhatsApp — we will share the checklist, timeline and a clear price.", "Message on WhatsApp")}}
 """
 medical_schema = [
  {"@context":"https://schema.org","@type":"Service","name":"Medical store website development",
@@ -651,7 +651,7 @@ medical_schema = [
   "provider":{"@type":"Organization","name":"WebFolio Studio","url":BASE,"telephone":PHONE},
   "areaServed":["Uttar Pradesh","Bihar","Champaran","Sugauli","Motihari","Bettiah","Narkatiaganj","Muzaffarpur"],
   "url":BASE+"medical-store-website.html",
-  "description":"Medical store aur pharmacy website: drug licence, registered pharmacist, weekly stock update, counter QR code, WhatsApp aur Google Maps ke saath — UP FSDA rule checklist ke hisaab se."},
+  "description":"Medical store and pharmacy websites with drug licence details, registered pharmacist profile, weekly stock updates, counter QR code, WhatsApp and Google Maps — built to the UP FSDA rule checklist."},
  {"@context":"https://schema.org","@type":"FAQPage",
   "mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in medical_faq]},
  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -660,8 +660,8 @@ medical_schema = [
    {"@type":"ListItem","position":3,"name":"Medical store website","item":BASE+"medical-store-website.html"}]},
 ]
 build("medical-store-website.html",
-  "Medical Store Website Banwayein — UP FSDA Rule, Bihar | WebFolio",
-  "Medical dukaan/pharmacy ki website banwayein: drug licence, pharmacist photo, weekly stock update aur counter QR ke saath. UP FSDA rule ke hisaab se ready; Champaran, Sugauli, Motihari, Bettiah, Narkatiaganj, Muzaffarpur, Bihar aur Uttar Pradesh me service.",
+  "Medical Store Website Development — UP FSDA Rule, Bihar | WebFolio",
+  "Get a medical store or pharmacy website with drug licence details, pharmacist profile, weekly stock updates and a counter QR code. Built to the UP FSDA rule checklist; serving Champaran, Sugauli, Motihari, Bettiah, Narkatiaganj, Muzaffarpur, Bihar and Uttar Pradesh.",
   medical_body, active="services.html", schema=medical_schema, prio="0.95")
 
 # ───────────────────────── CAREERS ─────────────────────────

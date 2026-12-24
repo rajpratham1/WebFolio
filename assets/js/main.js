@@ -195,9 +195,9 @@
       const data = Object.fromEntries(new FormData(form));
       if (data._honey) { say('Thank you — message received.', 'ok'); return; } /* spam trap */
       const lines = [
-        'Namaste WebFolio, main website/app ke baare me baat karna chahta hoon.',
+        'Hello WebFolio, I would like to discuss a website/app for my business.',
         '',
-        'Naam: ' + (data.name || ''),
+        'Name: ' + (data.name || ''),
         'Email: ' + (data.email || ''),
         data.phone ? 'Phone: ' + data.phone : '',
         'Business type: ' + (data.business_type || ''),
@@ -216,8 +216,8 @@
         }).catch(() => {});
       } catch (_) {}
       track('contact_submit');
-      btn.disabled = true; btn.textContent = 'WhatsApp khul raha hai…';
-      say('WhatsApp khul gaya hai — wahan bas Send dabayein, aapka message turant pahunch jayega. Email copy bhi bhej di gayi hai.', 'ok');
+      btn.disabled = true; btn.textContent = 'Opening WhatsApp…';
+      say('WhatsApp is open with your message ready — just press Send there and it will reach us instantly. An email copy has also been sent.', 'ok');
       window.open('https://wa.me/916200892887?text=' + encodeURIComponent(lines), '_blank', 'noopener');
       setTimeout(() => { btn.disabled = false; btn.textContent = 'Send message'; }, 3000);
     });
