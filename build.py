@@ -115,7 +115,7 @@ FOOTER = f'''</main>
   </div>
 </footer>
 <div class="quickbar" aria-label="Quick contact"><a href="tel:{PHONE_TEL}">Call</a><a href="{WA}" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="contact.html#start">Message</a></div>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v=20261224b"></script>
 </body>
 </html>
 '''

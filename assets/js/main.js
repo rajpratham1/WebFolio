@@ -207,11 +207,24 @@
         '',
         'Details: ' + (data.message || '')
       ].filter(Boolean).join('\n');
-      /* Background email copy via Web3Forms (seconds, not FormSubmit's ~80s).
-         Fire and forget — never blocks the visitor. */
-      try {
+      /* Email FIRST, awaited: on phones, auto-opening WhatsApp switches apps
+         and can kill a background fetch before the email is sent. */
+      track('contact_submit');
+      btn.disabled = true; btn.textContent = 'Sending…';
+      say('Sending your message…', '');
+      const waUrl = 'https://wa.me/916200892887?text=' + encodeURIComponent(lines);
+      const done = (ok) => {
+        btn.disabled = false; btn.textContent = 'Send message';
+        status.innerHTML = (ok
+          ? 'Message sent — we will reply within 24 hours. '
+          : 'Your message is ready on WhatsApp. ')
+          + '<a href="' + waUrl + '" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline">Tap here to also send it on WhatsApp instantly</a>.';
+        status.className = 'status ok';
+      };
+      const timeout = new Promise((res) => setTimeout(() => res(null), 10000));
+      Promise.race([
         fetch('https://api.web3forms.com/submit', {
-          method: 'POST', keepalive: true,
+          method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
             access_key: 'a02e121f-3104-4855-96ea-cebf21f80855',
@@ -223,13 +236,9 @@
             budget_range: data.budget_range || '', preferred_timeline: data.preferred_timeline || '',
             message: data.message || ''
           })
-        }).catch(() => {});
-      } catch (_) {}
-      track('contact_submit');
-      btn.disabled = true; btn.textContent = 'Opening WhatsApp…';
-      say('WhatsApp is open with your message ready — just press Send there and it will reach us instantly. An email copy has also been sent.', 'ok');
-      window.open('https://wa.me/916200892887?text=' + encodeURIComponent(lines), '_blank', 'noopener');
-      setTimeout(() => { btn.disabled = false; btn.textContent = 'Send message'; }, 3000);
+        }).then((r) => r.json()).catch(() => null),
+        timeout
+      ]).then((res) => done(!!(res && res.success)));
     });
   }
 
