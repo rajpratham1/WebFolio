@@ -7,13 +7,13 @@ schema. The generated .html files are committed, so GitHub Pages needs no build.
 """
 import os, json, html
 
-BASE = "https://rajpratham1.github.io/my-portfolio/"
+BASE = "https://webfolio.page/"
 EMAIL = "shrivastavapratham40@gmail.com"
 PHONE = "+91-6200892887"
 PHONE_TEL = "+916200892887"
 WA = "https://wa.me/916200892887"
 GA_ID = "G-XXXXXXXXXX"          # replace with your GA4 ID
-UPDATED = "2026-10-24"
+UPDATED = "2026-12-24"
 OUT = os.path.dirname(os.path.abspath(__file__))
 
 NAV = [("index.html", "Home"), ("services.html", "Services"), ("work.html", "Work"),
@@ -27,8 +27,16 @@ def head(title, desc, path, schema=None, noindex=False):
     ld = [{"@context": "https://schema.org", "@type": "Organization", "name": "WebFolio Studio",
            "url": BASE, "email": EMAIL, "telephone": PHONE,
            "logo": BASE + "assets/logo/webfolio-mark.svg",
+           "founder": {"@type": "Person", "name": "Pratham Kumar"},
+           "areaServed": ["Bihar", "Uttar Pradesh", "Champaran", "Sugauli", "Motihari", "Bettiah",
+                          "Narkatiaganj", "Muzaffarpur", "India"],
+           "knowsAbout": ["Medical store website development", "Pharmacy website development",
+                          "Website development", "Android app development", "Local SEO"],
+           "contactPoint": {"@type": "ContactPoint", "telephone": PHONE, "email": EMAIL,
+                            "contactType": "sales", "areaServed": "IN",
+                            "availableLanguage": ["Hindi", "English"]},
            "sameAs": ["https://github.com/rajpratham1"]}]
-    if schema: ld.append(schema)
+    if schema: ld.extend(schema if isinstance(schema, list) else [schema])
     t = html.escape(title, quote=True); d = html.escape(desc, quote=True)
     return f'''<!DOCTYPE html>
 <html lang="en" class="no-js">
@@ -81,6 +89,7 @@ FOOTER = f'''</main>
         <p style="margin-top:1rem;max-width:36ch">We create. We develop. We maintain. Websites, Android apps and long-term support from one dependable team.</p>
       </div>
       <div><h4>Services</h4><ul>
+        <li><a href="medical-store-website.html">Medical store website</a></li>
         <li><a href="website-development.html">Website development</a></li>
         <li><a href="android-app-development.html">Android app development</a></li>
         <li><a href="maintenance-support.html">Maintenance &amp; support</a></li>
@@ -138,7 +147,7 @@ def build(name, title, desc, body, active=None, schema=None, prio="0.8"):
     write(name, head(title, desc, name, schema) + header(active or name) + body + FOOTER)
 
 # ───────────────────────── HOME ─────────────────────────
-marquee_items = ["Business websites", "Android apps", "Landing pages", "Portfolio sites", "Clinic & hospital sites",
+marquee_items = ["Medical store websites", "Business websites", "Android apps", "Landing pages", "Portfolio sites", "Clinic & hospital sites",
                  "School & institute sites", "Dashboards", "Catalog & e-commerce", "Redesign", "Speed optimization",
                  "Monthly maintenance", "SEO-ready builds"]
 mq = "".join(f"<span>{m}</span>" for m in marquee_items) * 2
@@ -174,6 +183,17 @@ home = f'''
 </div></section>
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track">{mq}</div></div>
+
+<section class="section" style="padding-bottom:0"><div class="wrap">
+  <article class="card medical-banner reveal">
+    <div>
+      <span class="eyebrow">Medical store / pharmacy website</span>
+      <h2>Medical dukaan ki website banwani hai?</h2>
+      <p>Uttar Pradesh me FSDA ke reported naye rule ke hisaab se medical stores ko licence, pharmacist aur stock ki jaankari website par dikhani hai. Bihar — Champaran, Sugauli, Motihari, Bettiah, Narkatiaganj, Muzaffarpur — aur UP ke medical shopkeepers ke liye hum ready-to-launch pharmacy website banate hain: drug licence, pharmacist photo, weekly stock update aur counter ke liye QR code ke saath.</p>
+    </div>
+    <div class="btn-row"><a class="btn" href="medical-store-website.html">Medical website dekhein</a><a class="btn ghost" href="{WA}?text=Namaste%2C%20mujhe%20apni%20medical%20dukaan%20ke%20liye%20website%20banwani%20hai" target="_blank" rel="noopener noreferrer">WhatsApp par baat karein</a></div>
+  </article>
+</div></section>
 
 <section class="section"><div class="wrap">
   {head_block("What we do", "Everything you need to launch and grow online", "One partner for the whole journey — from the first sketch to the monthly check-up after launch.")}
@@ -246,8 +266,8 @@ home = f'''
 
 {cta_band()}
 '''
-build("index.html", "WebFolio — Website & Android App Development Studio",
-      "WebFolio designs, develops and maintains fast, premium websites and Android apps for businesses. Clear process, transparent pricing, support after launch.",
+build("index.html", "WebFolio — Medical Store Website & Website Development | Bihar, UP",
+      "Medical store aur pharmacy website banwayein — UP FSDA rule checklist, drug licence, pharmacist aur weekly stock update ke saath. Champaran, Sugauli, Motihari, Bettiah, Muzaffarpur, Bihar aur Uttar Pradesh me service. Website aur Android app development bhi.",
       home, prio="1.0")
 
 # ───────────────────────── SERVICES ─────────────────────────
@@ -296,13 +316,14 @@ services = page_hero("Services", "From fast landing pages to full business platf
     {card("🌐", "Website development", "Scope and outcomes for website builds.", '<p style="margin-top:1rem"><a href="website-development.html">View page →</a></p>')}
     {card("📱", "Android app development", "The APK delivery model and our product approach.", '<p style="margin-top:1rem"><a href="android-app-development.html">View page →</a></p>')}
     {card("🛠️", "Maintenance support", "Post-launch support model and service levels.", '<p style="margin-top:1rem"><a href="maintenance-support.html">View page →</a></p>')}
+    {card("💊", "Medical store website", "Pharmacy website with licence, pharmacist, weekly stock update and counter QR — for UP and Bihar medical shops.", '<p style="margin-top:1rem"><a href="medical-store-website.html">View page →</a></p>')}
   </div>
 </div></section>
 {cta_band()}
 '''
-build("services.html", "Services — Websites, Android Apps & Maintenance | WebFolio",
-      "Website development, Android app development and ongoing maintenance from one team. See what’s included, our process and support levels.",
-      services, prio="0.9", schema={"@context":"https://schema.org","@type":"Service","name":"Website and Android app development","provider":{"@type":"Organization","name":"WebFolio Studio"},"areaServed":"Worldwide","serviceType":["Website development","Android app development","Website maintenance"]})
+build("services.html", "Services — Medical Store Website, Websites & Apps | WebFolio",
+      "Medical store/pharmacy website, website development, Android apps aur maintenance — Bihar (Champaran, Motihari, Bettiah, Muzaffarpur) aur Uttar Pradesh ke liye. Process, included items aur support levels dekhein.",
+      services, prio="0.9", schema={"@context":"https://schema.org","@type":"Service","name":"Website and Android app development","provider":{"@type":"Organization","name":"WebFolio Studio"},"areaServed":["Bihar","Uttar Pradesh","India"],"serviceType":["Medical store website development","Pharmacy website development","Website development","Android app development","Website maintenance"]})
 
 # ───────────────────────── WORK ─────────────────────────
 def case(meta, problem, solution, kpis):
@@ -367,6 +388,7 @@ pricing = page_hero("Pricing", "Fair, consultation-first pricing.",
   {head_block("Project types", "What we build")}
   <div class="grid g3">
     {card("👤", "Portfolio websites", "Personal portfolios, creator profiles and resume sites.")}
+    {card("💊", "Medical store websites", "Drug licence, pharmacist, weekly stock update aur counter QR ke saath pharmacy website.", '<p style="margin-top:1rem"><a href="medical-store-website.html">Medical website page →</a></p>')}
     {card("🏥", "Hospital &amp; clinic sites", "Doctor profiles, appointment sections and patient information.")}
     {card("🏢", "Business &amp; startup sites", "Company profiles, lead generation and service funnels.")}
     {card("🎓", "School &amp; institute sites", "Admissions, announcements and faculty sections.")}
@@ -396,7 +418,7 @@ about = page_hero("About us", "Engineering mindset with design discipline.",
   <div class="reveal"><h2>We treat every site as a long-term product.</h2>
     <p>WebFolio is led by founder Pratham Kumar and a team of 6+ active developers across design, frontend, backend and Android development. We started with a simple belief: businesses deserve digital products that look credible and keep working.</p>
     <p>That’s why we plan before we build, test before we launch, and stay available after go-live.</p>
-    <div class="founder"><img src="https://avatars.githubusercontent.com/rajpratham1?v=4" alt="Pratham Kumar" width="56" height="56" loading="lazy"><div><strong>Pratham Kumar</strong><small>Founder · <a href="https://rajpratham1.github.io/my-portfolio/" target="_blank" rel="noopener noreferrer">Portfolio</a> · <a href="https://github.com/rajpratham1" target="_blank" rel="noopener noreferrer">GitHub</a></small></div></div></div>
+    <div class="founder"><img src="https://avatars.githubusercontent.com/rajpratham1?v=4" alt="Pratham Kumar" width="56" height="56" loading="lazy"><div><strong>Pratham Kumar</strong><small>Founder · <a href="https://webfolio.page/" target="_blank" rel="noopener noreferrer">Portfolio</a> · <a href="https://github.com/rajpratham1" target="_blank" rel="noopener noreferrer">GitHub</a></small></div></div></div>
   <div class="grid" style="gap:1rem">
     {card("🧭", "Product thinking", "We map features to user actions before writing code, reducing rework.")}
     {card("🧩", "System clarity", "Reusable blocks keep the codebase clean and scalable.")}
@@ -543,7 +565,7 @@ landing("website-development.html", "Website Development Services | WebFolio",
   ["A website is often the first impression customers get. We structure every page around one goal: helping visitors take action.",
    "Fast load times, clean hierarchy and mobile-first layouts keep people engaged — and help you rank."],
   ["Custom, brand-matched design", "Responsive on every device", "SEO metadata, schema and sitemap", "Forms, WhatsApp and call actions", "Performance and accessibility QA", "Handoff and launch support"],
-  [("How long does it take?", "Landing pages: 7–10 days. Multi-page sites: 2–4 weeks."), ("Can you redesign my current site?", "Yes — we can restructure content, improve speed and refresh the design.")])
+  [("How long does it take?", "Landing pages: 7–10 days. Multi-page sites: 2–4 weeks."), ("Can you redesign my current site?", "Yes — we can restructure content, improve speed and refresh the design."), ("Medical store ki website bhi banate hain?", "Haan — UP FSDA rule checklist ke saath pharmacy website ke liye hamara medical store website page dekhein: medical-store-website.html")])
 landing("android-app-development.html", "Android App Development (APK) | WebFolio",
   "Reliable, user-friendly Android APK apps — service workflows, dashboards and business tools.",
   "Android app development", "Android apps people actually enjoy using.",
@@ -560,6 +582,87 @@ landing("maintenance-support.html", "Website Maintenance & Support | WebFolio",
    "A steady maintenance plan keeps your brand modern, reliable and ready for new features."],
   ["Bug fixes and security-minded updates", "Speed and responsiveness checks", "Content and section updates", "Broken-link and health review", "Priority response for active clients", "Roadmap for new features"],
   [("Can you maintain a site you didn’t build?", "Yes. We’ll review it first and then propose a practical plan."), ("How fast do you respond?", "First response within 24 hours; critical fixes in 24–48 hours.")])
+
+
+# ───────────────────────── MEDICAL STORE WEBSITE (SEO LANDING) ─────────────────────────
+WA_MEDICAL = WA + "?text=Namaste%2C%20mujhe%20apni%20medical%20dukaan%20ke%20liye%20website%20banwani%20hai.%20Meri%20dukaan%20ka%20naam%20aur%20shahar%3A%20"
+medical_faq = [
+ ("UP me medical store ko website kyun chahiye?",
+  "Reports ke hisaab se Uttar Pradesh FSDA ke October 2026 ke order (circular FSDA/OC/2026-27/3208) ke baad 1 November 2026 se retail aur hospital pharmacies ko public website par drug licence, pharmacist aur stock ki jaankari dikhani hai, aur counter par website ka address/QR lagana hai. Exact requirement apne district drug inspector se confirm karein — hum website usi checklist ke hisaab se banate hain."),
+ ("Medical website par kya-kya dikhana hota hai?",
+  "Pharmacy ka naam (licence wala), drug licence number aur licence holder, dukaan ka licensed address, registered pharmacist ka naam, registration number aur photo, aur har hafte update hone wali medicine stock list. Hospital pharmacy ke liye manufacturer, generic naam aur price details bhi lag sakte hain."),
+ ("Main Bihar se hoon — Sugauli, Motihari ya Bettiah — kya mere liye bhi website faydemand hai?",
+  "Haan. Bihar me ye UP wala rule lagu nahi bataya gaya hai, lekin website se customer ko aapki dukaan, timing, location aur stock ki sahi jaankari milti hai, Google par dukaan dikhti hai aur WhatsApp/call ek tap me ho jata hai. Hum Champaran, Sugauli, Motihari, Bettiah, Narkatiaganj, Muzaffarpur aur poore Bihar ke medical shopkeepers ke liye website banate hain."),
+ ("Website banne me kitna time lagega aur kya documents chahiye?",
+  "Aam taur par 7–10 din me launch ho jata hai. Aapko bas drug licence ki copy/photo, pharmacist ka naam, registration number aur photo, dukaan ka address, timing aur stock list deni hai — baaki design, setup aur QR poster hum bana dete hain."),
+ ("Stock har hafte update kaise hoga?",
+  "Hum stock page ko aasan format me banate hain taaki update jaldi ho. Chahein to maintenance plan me hum weekly stock update bhi sambhal lete hain, taaki website par hamesha taaza jaankari aur update ki date dikhe."),
+ ("Kya website se online dawai bech sakte hain?",
+  "Ye website jaankari dikhane ke liye hai — licence, pharmacist aur stock transparency ke liye. Online medicine sale ke apne alag niyam hain; hum bina sahi licence/process ke online sale ka vaada nahi karte. Customer website se call ya WhatsApp karke dukaan se sampark kar sakta hai."),
+ ("Price kitna hoga?",
+  "Price pages aur features par nirbhar karta hai. Pricing page par packages dekhein, ya WhatsApp par dukaan ka naam aur shahar bhejein — hum saaf quote denge, koi hidden charge nahi."),
+]
+medical_body = page_hero("Medical store website · Pharmacy website",
+  "Medical dukaan ki website — UP rule ke hisaab se, Bihar ke liye bhi ready.",
+  "Dawai ki dukaan / medical store ke liye professional website banwayein: drug licence, registered pharmacist, weekly stock update, Google Maps, call aur WhatsApp button, aur billing counter ke liye QR code poster — sab ek jagah. Uttar Pradesh aur Bihar (Champaran, Sugauli, Motihari, Bettiah, Narkatiaganj, Muzaffarpur) ke medical shopkeepers ke liye.") + f"""
+<section class="section"><div class="wrap">
+  <div class="btn-row" style="margin-bottom:2rem"><a class="btn" href="{WA_MEDICAL}" target="_blank" rel="noopener noreferrer">WhatsApp par website banwayein</a><a class="btn ghost" href="tel:{PHONE_TEL}">Call karein {PHONE}</a><a class="btn ghost" href="pricing.html">Pricing dekhein</a></div>
+  {{head_block("UP FSDA rule", "Uttar Pradesh me medical shop website kyun zaroori ho gayi hai", "Reports ke mutabiq UP Food Safety and Drug Administration (FSDA) ne October 2026 me order diya ki retail aur hospital pharmacies 1 November 2026 se apni jaankari public website par dikhayein. Iska maksad transparency hai — customer aur drug inspector phone se hi licence, pharmacist aur stock check kar sakein. Exact circular apne district drug inspector se zaroor confirm karein.")}}
+  <div class="grid g3">
+    {{card("🪪", "Drug licence details", "Pharmacy ka naam, drug licence number (Form 20/21), licence holder aur licensed premises ka poora address — licence par likhe naam ke hisaab se.")}}
+    {{card("👨‍⚕️", "Registered pharmacist", "Pharmacist ka naam, State Pharmacy Council registration number aur photo, taaki customer ko bharosa ho ki dukaan par registered pharmacist hai.")}}
+    {{card("💊", "Weekly stock update", "Kaun si dawai stock me hai, iski list har hafte update — website par last update ki date ke saath. Hospital pharmacy ke liye manufacturer, generic naam aur price bhi.")}}
+    {{card("🔳", "Counter par QR code", "Billing counter par website ka address aur QR code poster, jise scan karke customer seedha aapki website khol sake. Poster hum design karke dete hain.")}}
+    {{card("📍", "Location, timing, call", "Google Maps location, dukaan khulne ka samay, ek-tap call aur WhatsApp — customer ko dukaan tak pahunchna aasan.")}}
+    {{card("🔎", "Google par dikhai de", "Sahi title, description aur local SEO setup, taaki jab koi apne shahar me medical store ya dawai ki dukaan search kare to aapki dukaan milne ke chance badhein.")}}
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap split">
+  <div class="reveal">
+    <span class="eyebrow">Bihar ke medical shopkeepers ke liye</span>
+    <h2>Champaran se Muzaffarpur tak — aapki dukaan, ab online bhi.</h2>
+    <p>Hum khud Champaran, Bihar se hain. Sugauli, Motihari, Bettiah, Narkatiaganj, Muzaffarpur ya Bihar ke kisi bhi shahar ki medical dukaan ho — website se customer ko stock, timing aur location ki sahi jaankari milegi, aur aapki dukaan Google search me dikhegi. UP ke liye jo checklist hai, wahi professional setup Bihar ki dukaan ko bhi bharosa aur pehchan deta hai.</p>
+    {{ticks(["Hindi + English dono me aasan jaankari", "Mobile par fast khulne wali website", "WhatsApp par stock poochhne ka seedha button", "Weekly stock update ke liye maintenance support"])}}
+  </div>
+  <div class="panel reveal"><h3>Website banwane ke liye bas ye bhejein</h3>
+    {{ticks(["Drug licence ki photo/copy", "Pharmacist ka naam, registration number aur photo", "Dukaan ka naam, address aur timing", "Stock list (Excel/photo — jaise bhi ho)", "Phone/WhatsApp number"])}}
+    <div class="btn-row"><a class="btn" href="{WA_MEDICAL}" target="_blank" rel="noopener noreferrer">WhatsApp par bhejein</a></div>
+    <p style="margin-top:1rem">Aam taur par 7–10 din me website live ho jati hai. Pehle baat karein, phir faisla — koi hidden charge nahi.</p>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  {{head_block("Process", "Teen aasan steps me website live", "", True)}}
+  <div class="steps">
+    <div class="step reveal"><h3>1. Details bhejein</h3><p>WhatsApp par licence, pharmacist aur dukaan ki jaankari bhejein.</p></div>
+    <div class="step reveal"><h3>2. Hum banate hain</h3><p>Design, stock page, Maps, WhatsApp button aur QR poster taiyaar.</p></div>
+    <div class="step reveal"><h3>3. Live + update</h3><p>Website live, counter par QR lagayein, weekly stock update chalta rahe.</p></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap">{{head_block("Sawaal-jawaab", "Medical website ke baare me aam sawaal", "", True)}}
+<div class="faq reveal">{{''.join(f"<details><summary>{{q}}</summary><p>{{a}}</p></details>" for q, a in medical_faq)}}</div></div></section>
+{{cta_band("Apni medical dukaan ki website aaj hi shuru karein", "WhatsApp par dukaan ka naam aur shahar bhejein — hum checklist, time aur saaf price bata denge.", "WhatsApp karein")}}
+"""
+medical_schema = [
+ {"@context":"https://schema.org","@type":"Service","name":"Medical store website development",
+  "serviceType":"Pharmacy / medical store website development",
+  "provider":{"@type":"Organization","name":"WebFolio Studio","url":BASE,"telephone":PHONE},
+  "areaServed":["Uttar Pradesh","Bihar","Champaran","Sugauli","Motihari","Bettiah","Narkatiaganj","Muzaffarpur"],
+  "url":BASE+"medical-store-website.html",
+  "description":"Medical store aur pharmacy website: drug licence, registered pharmacist, weekly stock update, counter QR code, WhatsApp aur Google Maps ke saath — UP FSDA rule checklist ke hisaab se."},
+ {"@context":"https://schema.org","@type":"FAQPage",
+  "mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in medical_faq]},
+ {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+   {"@type":"ListItem","position":1,"name":"Home","item":BASE},
+   {"@type":"ListItem","position":2,"name":"Services","item":BASE+"services.html"},
+   {"@type":"ListItem","position":3,"name":"Medical store website","item":BASE+"medical-store-website.html"}]},
+]
+build("medical-store-website.html",
+  "Medical Store Website Banwayein — UP FSDA Rule, Bihar | WebFolio",
+  "Medical dukaan/pharmacy ki website banwayein: drug licence, pharmacist photo, weekly stock update aur counter QR ke saath. UP FSDA rule ke hisaab se ready; Champaran, Sugauli, Motihari, Bettiah, Narkatiaganj, Muzaffarpur, Bihar aur Uttar Pradesh me service.",
+  medical_body, active="services.html", schema=medical_schema, prio="0.95")
 
 # ───────────────────────── CAREERS ─────────────────────────
 career_schema = {
@@ -658,7 +761,7 @@ write("thank-you.html", head("Thank you | WebFolio", "Your message has been rece
 <p class="lead" style="margin-inline:auto">We’ll review your brief and reply by email or phone, usually within 24 hours.</p>
 <div class="btn-row" style="justify-content:center"><a class="btn" href="{WA}" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a><a class="btn ghost" href="index.html">Back to home</a></div></div></section>
 <section class="section"><div class="wrap"><p style="text-align:center">First time using the form? Check your inbox once for a FormSubmit confirmation email.</p></div></section>''' + FOOTER)
-head_404 = head("Page not found | WebFolio", "The page you’re looking for doesn’t exist.", "404.html", noindex=True).replace('<head>\n', '<head>\n<script>var b=(location.pathname.indexOf("/my-portfolio")===0)?"/my-portfolio/":"/";document.write("<base href=\\""+b+"\\">");</script>\n')
+head_404 = head("Page not found | WebFolio", "The page you’re looking for doesn’t exist.", "404.html", noindex=True).replace('<head>\n', '<head>\n<base href="/">\n')
 write("404.html", head_404 + header("") + '''
 <section class="page-hero"><div class="wrap" style="text-align:center"><span class="eyebrow">404</span>
 <h1 style="margin-inline:auto">This page took a wrong turn.</h1>

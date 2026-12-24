@@ -2,7 +2,7 @@
 
 Multi-page portfolio / agency website. Static HTML + CSS + vanilla JS — no database, deploys anywhere (GitHub Pages, Netlify, Vercel).
 
-The published site is [https://prathamkumar.me/](https://prathamkumar.me/).
+The published site is [https://webfolio.page/](https://webfolio.page/).
 
 ## Structure
 ```
@@ -19,7 +19,7 @@ The published site is [https://prathamkumar.me/](https://prathamkumar.me/).
 ```
 
 ## Pages
-Home · Services (+ Website / Android / Maintenance landing pages) · Work · Pricing · About · Careers · FAQ · Contact · Free tools · Privacy · Terms · Thank-you · 404.
+Home · Services (+ Medical store website / Website / Android / Maintenance landing pages) · Work · Pricing · About · Careers · FAQ · Contact · Free tools · Privacy · Terms · Thank-you · 404.
 Retired URLs (`hire`, `dedication`, `process`, `showcase`, `testimonials`, `performance`, `release-checklist`, `changelog`) redirect to their new homes.
 
 ## Edit workflow
@@ -44,7 +44,7 @@ FormSubmit to the configured project email, then the page shows an inline
 4. Add real testimonials to `assets/data/testimonials.json`:
    `[{"name":"…","role":"…","rating":5,"quote":"…"}]`
 5. Verify the claims in the content (team size, case-study numbers, "30+ projects" etc.).
-6. In Google Search Console, verify the property, submit `sitemap.xml`, and inspect
+6. In Google Search Console, verify the `webfolio.page` property, submit `https://webfolio.page/sitemap.xml`, request indexing for `/medical-store-website.html`, and inspect
    the homepage and important service pages. Search Console is the source of truth
    for indexing, queries, clicks, impressions, and average position; public searches
    vary by location, device, personalization, and index freshness.

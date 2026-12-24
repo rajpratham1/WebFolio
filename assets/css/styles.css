@@ -565,3 +565,11 @@ td:first-child{font-weight:800;color:var(--a)}
 }
 
 
+
+/* Medical landing + smooth touches (2026-12-24) */
+.medical-banner{display:grid;gap:1.2rem;padding:2rem}
+.medical-banner h2{margin:.4rem 0 .6rem}
+.medical-banner p{max-width:75ch}
+.btn:active{transform:translateY(1px) scale(.99)}
+::selection{background:rgba(46,230,193,.35)}
+@media(min-width:860px){.medical-banner{grid-template-columns:1fr auto;align-items:center}}
