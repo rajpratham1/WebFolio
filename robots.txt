@@ -2,4 +2,61 @@ User-agent: *
 Allow: /
 Disallow: /_internal/
 
+User-agent: GPTBot
+Allow: /
+Disallow: /_internal/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /_internal/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /_internal/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /_internal/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /_internal/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /_internal/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /_internal/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /_internal/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /_internal/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /_internal/
+
+User-agent: CCBot
+Allow: /
+Disallow: /_internal/
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /_internal/
+
+User-agent: cohere-ai
+Allow: /
+Disallow: /_internal/
+
+User-agent: Bytespider
+Allow: /
+Disallow: /_internal/
+
 Sitemap: https://webfolio.page/sitemap.xml
+# AI-readable summary: https://webfolio.page/llms.txt
