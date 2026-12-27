@@ -9,10 +9,16 @@
   const root = doc.documentElement;
   const themeKey = 'webfolio-theme';
   const systemTheme = matchMedia('(prefers-color-scheme: light)');
-  const themeButton = doc.createElement('button');
-  themeButton.className = 'theme-toggle';
-  themeButton.type = 'button';
-  themeButton.innerHTML = '<span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span><span class="theme-label">Theme</span>';
+  let themeButton = doc.querySelector('.theme-toggle');
+  if (!themeButton) {
+    themeButton = doc.createElement('button');
+    themeButton.className = 'theme-toggle';
+    themeButton.type = 'button';
+    themeButton.innerHTML = '<span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span><span class="theme-label">Theme</span>';
+    const navEl = doc.querySelector('.nav-links');
+    const ctaEl = navEl && navEl.querySelector('.btn');
+    if (navEl && ctaEl) navEl.insertBefore(themeButton, ctaEl);
+  }
   const updateThemeButton = () => {
     const light = root.getAttribute('data-theme') === 'light';
     themeButton.setAttribute('aria-label', `Switch to ${light ? 'dark' : 'light'} theme`);
@@ -23,9 +29,6 @@
     ? savedTheme
     : (systemTheme.matches ? 'light' : 'dark');
   root.setAttribute('data-theme', initialTheme);
-  const nav = doc.querySelector('.nav-links');
-  const cta = nav && nav.querySelector('.btn');
-  if (nav && cta) nav.insertBefore(themeButton, cta);
   themeButton.addEventListener('click', () => {
     const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     root.setAttribute('data-theme', next);

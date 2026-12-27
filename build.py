@@ -102,6 +102,7 @@ def head(title, desc, path, schema=None, noindex=False):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css?v=20261224b">
+<link rel="stylesheet" href="assets/css/premium.css?v=20261227a">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 {f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GA_ID}");</script>' if GA_ID != "G-XXXXXXXXXX" else ""}
 </head>
@@ -116,8 +117,9 @@ def header(active):
 <header class="site-header">
   <div class="wrap nav">
     <a class="brand" href="index.html" aria-label="WebFolio home"><img src="assets/logo/webfolio-mark.svg" alt="" width="34" height="34"><span class="bn">Web<b>Folio</b></span></a>
-    <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
     <nav class="nav-links" id="navLinks" aria-label="Primary">{links}<a class="btn" href="contact.html#start">Start a project</a></nav>
+    <button class="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span><span class="theme-label">Theme</span></button>
+    <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
   </div>
 </header>
 <main id="main">
@@ -152,7 +154,8 @@ FOOTER = f'''</main>
   </div>
 </footer>
 <div class="quickbar" aria-label="Quick contact"><a href="tel:{PHONE_TEL}">Call</a><a href="{WA}" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="contact.html#start">Message</a></div>
-<script src="assets/js/main.js?v=20261224b"></script>
+<script src="assets/js/main.js?v=20261227a"></script>
+<script src="assets/js/premium.js?v=20261227a" defer></script>
 </body>
 </html>
 '''
