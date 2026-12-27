@@ -355,3 +355,25 @@ body.motion-ready{animation:page-enter-premium .7s cubic-bezier(.16,.84,.24,1) b
 @media (prefers-reduced-motion:reduce){
   .partner-orbit *,.partner-orbit *::before{animation:none!important}
 }
+
+/* ── Trust sections: technologies + industries (About) ── */
+.partner-tag{max-width:34ch}
+.trust-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.1rem;max-width:1080px;margin:0 auto}
+.trust-group{position:relative;padding:1.4rem 1.3rem;border-radius:22px;background:var(--glass-strong,rgba(255,255,255,.05));border:1px solid var(--glass-line,rgba(255,255,255,.12));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.trust-group::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#2ee6c1,#7c6cff,#ff9f43,#2ee6c1);background-size:220% 100%;animation:partner-shimmer 5s linear infinite}
+.trust-group:hover{transform:translateY(-5px);box-shadow:0 26px 54px -24px rgba(46,230,193,.4)}
+.trust-group h3{margin:0 0 .9rem;font-size:1.08rem;letter-spacing:-.01em}
+.chip-cloud{display:flex;flex-wrap:wrap;gap:.5rem}
+.tech-chip{display:inline-flex;align-items:center;padding:.42rem .8rem;border-radius:999px;font-size:.88rem;font-weight:700;color:var(--text);background:linear-gradient(135deg,rgba(46,230,193,.14),rgba(124,108,255,.14));border:1px solid rgba(46,230,193,.35);transition:transform .25s,box-shadow .25s,background .25s;cursor:default}
+.tech-chip:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 12px 26px -12px rgba(46,230,193,.65);background:linear-gradient(135deg,rgba(46,230,193,.3),rgba(124,108,255,.3))}
+.industry-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:.85rem;max-width:1080px;margin:0 auto}
+.industry-card{display:flex;align-items:center;gap:.7rem;padding:.95rem 1.05rem;border-radius:18px;font-weight:700;font-size:.96rem;color:var(--text);background:var(--glass-strong,rgba(255,255,255,.05));border:1px solid var(--glass-line,rgba(255,255,255,.12));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
+.industry-card:hover{transform:translateY(-4px);border-color:rgba(46,230,193,.55);box-shadow:0 20px 40px -20px rgba(46,230,193,.5)}
+.industry-icon{font-size:1.45rem;line-height:1;flex:0 0 auto;transition:transform .3s}
+.industry-card:hover .industry-icon{transform:scale(1.22) rotate(-6deg)}
+.trust-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1rem;max-width:1080px;margin:1.6rem auto 0;padding:1.4rem;border-radius:24px;background:linear-gradient(135deg,rgba(46,230,193,.13),rgba(124,108,255,.13),rgba(255,159,67,.1));border:1px solid rgba(46,230,193,.35)}
+.trust-strip div{display:flex;flex-direction:column;gap:.3rem}
+.trust-strip strong{font-size:1.02rem}
+.trust-strip span{color:var(--muted,#8b98b8);font-size:.92rem;line-height:1.45}
+@media (max-width:640px){.industry-grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}.industry-card{font-size:.88rem;padding:.8rem .85rem}}
+@media (prefers-reduced-motion:reduce){.trust-section *,.trust-section *::before{animation:none!important;transition:none!important}}

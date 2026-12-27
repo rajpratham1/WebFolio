@@ -102,7 +102,7 @@ def head(title, desc, path, schema=None, noindex=False):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css?v=20261224b">
-<link rel="stylesheet" href="assets/css/premium.css?v=20261227a">
+<link rel="stylesheet" href="assets/css/premium.css?v=20261227b">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 {f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GA_ID}");</script>' if GA_ID != "G-XXXXXXXXXX" else ""}
 </head>
@@ -292,11 +292,11 @@ home = f'''
   <div class="partner-orbit reveal">
     <div class="partner-beam beam-left" aria-hidden="true"><span></span></div>
     <div class="partner-beam beam-right" aria-hidden="true"><span></span></div>
-    <a class="card partner-card partner-side float-a" href="https://www.billorax.live/" target="_blank" rel="noopener noreferrer" aria-label="BilloraX">
+    <div class="card partner-card partner-side float-a">
       <span class="partner-logo-wrap"><img src="assets/logo/billorax-logo.svg" alt="BilloraX logo" width="256" height="256" loading="lazy"></span>
       <span class="partner-name">BilloraX</span>
-      <span class="partner-tag">Smart billing &amp; inventory for Indian shops</span>
-    </a>
+      <span class="partner-tag">Smart billing, GST invoicing, inventory and udhaar tracking built for Indian shops — so shopkeepers bill faster, track stock and never lose track of credit.</span>
+    </div>
     <div class="card partner-card partner-center">
       <span class="partner-ring" aria-hidden="true"></span>
       <span class="partner-ring ring-2" aria-hidden="true"></span>
@@ -304,11 +304,11 @@ home = f'''
       <span class="partner-name center-name">WebFolio</span>
       <span class="partner-tag">Websites &amp; apps that build trust</span>
     </div>
-    <a class="card partner-card partner-side float-b" href="https://fluxsites.online/" target="_blank" rel="noopener noreferrer" aria-label="FluxSites">
+    <div class="card partner-card partner-side float-b">
       <span class="partner-logo-wrap wide"><img src="assets/logo/fluxsites-logo.svg" alt="FluxSites logo" width="256" height="79" loading="lazy"></span>
       <span class="partner-name">FluxSites</span>
-      <span class="partner-tag">Premium websites for Indian businesses</span>
-    </a>
+      <span class="partner-tag">A premium website studio crafting fast, modern websites for Indian businesses — design, development and launch support under one roof.</span>
+    </div>
   </div>
 </div></section>
 
@@ -461,6 +461,37 @@ build("pricing.html", "Pricing — Transparent, Consultation-First | WebFolio",
       "Starter, Growth and Pro website and app packages with transparent pricing, including medical store and pharmacy websites for the UP FSDA rule. No hidden charges. Medical shop websites for Maharashtra, Delhi, Haryana, Uttar Pradesh, Bihar and pan India.", pricing)
 
 # ───────────────────────── ABOUT ─────────────────────────
+TECH_GROUPS = [
+  ("Frontend", ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Next.js", "Vue.js", "Nuxt", "Angular", "Svelte", "Astro", "Tailwind CSS", "Bootstrap", "Sass", "jQuery", "Redux"]),
+  ("Backend", ["Node.js", "Express", "NestJS", "Python", "Django", "FastAPI", "Flask", "PHP", "Laravel", "Java", "Spring Boot", "C#", ".NET", "Ruby on Rails", "Go", "REST APIs", "GraphQL"]),
+  ("Mobile apps", ["Android", "Kotlin", "Flutter", "React Native", "Swift", "iOS", "Progressive Web Apps"]),
+  ("CMS &amp; e-commerce", ["WordPress", "WooCommerce", "Shopify", "Magento", "Webflow", "Wix", "Strapi", "Sanity"]),
+  ("Database &amp; cloud", ["MySQL", "PostgreSQL", "MongoDB", "Firebase", "Supabase", "Redis", "AWS", "Google Cloud", "Microsoft Azure", "Vercel", "Netlify", "Cloudflare", "Docker", "Git &amp; GitHub"]),
+]
+tech_html = "".join(
+  f'<div class="trust-group reveal"><h3>{group}</h3><div class="chip-cloud">'
+  + "".join(f'<span class="tech-chip">{item}</span>' for item in items)
+  + "</div></div>"
+  for group, items in TECH_GROUPS
+)
+INDUSTRIES = [
+  ("💊", "Medical stores &amp; pharmacies"), ("🏥", "Hospitals &amp; clinics"), ("🏋️", "Gyms &amp; fitness studios"),
+  ("🍽️", "Restaurants &amp; cafés"), ("🎓", "Schools &amp; coaching"), ("🏨", "Hotels &amp; travel"),
+  ("💇", "Salons &amp; spas"), ("🏠", "Real estate"), ("🛒", "E-commerce stores"),
+  ("🏪", "Kirana &amp; retail shops"), ("💎", "Jewellery showrooms"), ("🚗", "Automobile &amp; garages"),
+  ("⚖️", "Lawyers &amp; CA firms"), ("📐", "Architects &amp; interiors"), ("💍", "Wedding &amp; events"),
+  ("📸", "Photography studios"), ("🤝", "NGOs &amp; trusts"), ("🚚", "Logistics &amp; transport"),
+  ("🏭", "Manufacturing"), ("🌾", "Agriculture &amp; dairy"), ("🧑‍⚕️", "Doctors &amp; dentists"),
+  ("💰", "Finance &amp; insurance"), ("🏦", "Banks &amp; NBFCs"), ("📱", "Startups &amp; SaaS"),
+  ("👗", "Fashion &amp; boutiques"), ("🍰", "Bakeries &amp; cloud kitchens"), ("🏋️‍♀️", "Yoga &amp; wellness"),
+  ("🏫", "Colleges &amp; institutes"), ("📚", "EdTech &amp; e-learning"), ("🎨", "Creators &amp; portfolios"),
+  ("🔧", "Home services &amp; repair"), ("🏗️", "Construction &amp; builders"), ("⚡", "Electronics &amp; appliances"),
+  ("🌿", "Ayurveda &amp; organic brands"), ("🐾", "Pet care &amp; veterinary"), ("🎮", "Gaming &amp; entertainment"),
+]
+industry_html = "".join(
+  f'<div class="industry-card reveal"><span class="industry-icon" aria-hidden="true">{icon}</span><span>{name}</span></div>'
+  for icon, name in INDUSTRIES
+)
 about = page_hero("About us", "Engineering mindset with design discipline.",
   "We combine system-level thinking with visual clarity so your product feels premium, stable and easy to maintain over time.") + f'''
 <section class="section"><div class="wrap split">
@@ -490,6 +521,22 @@ about = page_hero("About us", "Engineering mindset with design discipline.",
     <div class="step reveal"><h3>Morning review</h3><p>Align tasks with business priorities and customer impact.</p></div>
     <div class="step reveal"><h3>Build blocks</h3><p>Ship tested increments with clear changelog entries.</p></div>
     <div class="step reveal"><h3>Evening validation</h3><p>Run responsive and interaction checks before marking work complete.</p></div>
+  </div>
+</div></section>
+
+<section class="section trust-section"><div class="wrap">
+  {head_block("Technologies we build with", "Every major language &amp; framework", "Whatever your project needs, we pick the right stack for your goal — fast, secure and easy to maintain. If it runs on the web, we can build it.", True)}
+  <div class="trust-groups">{tech_html}</div>
+</div></section>
+
+<section class="section trust-section"><div class="wrap">
+  {head_block("Who we build for", "Websites for every kind of business", "From a neighbourhood medical store to a growing startup — if your customers are online, your business should be too.", True)}
+  <div class="industry-grid">{industry_html}</div>
+  <div class="trust-strip reveal">
+    <div><strong>100% code ownership</strong><span>Your website, your code, your assets.</span></div>
+    <div><strong>Transparent pricing</strong><span>Scope and budget agreed before we start.</span></div>
+    <div><strong>Support after launch</strong><span>We stay available long after go-live.</span></div>
+    <div><strong>Pan-India delivery</strong><span>Remote delivery anywhere in India.</span></div>
   </div>
 </div></section>
 
