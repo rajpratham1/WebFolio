@@ -50,6 +50,10 @@ User-agent: Meta-ExternalAgent
 Allow: /
 Disallow: /_internal/
 
+User-agent: Meta-ExternalFetcher
+Allow: /
+Disallow: /_internal/
+
 User-agent: cohere-ai
 Allow: /
 Disallow: /_internal/
@@ -58,5 +62,46 @@ User-agent: Bytespider
 Allow: /
 Disallow: /_internal/
 
+User-agent: Amazonbot
+Allow: /
+Disallow: /_internal/
+
+User-agent: Applebot
+Allow: /
+Disallow: /_internal/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /_internal/
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /_internal/
+
+User-agent: YouBot
+Allow: /
+Disallow: /_internal/
+
+User-agent: Diffbot
+Allow: /
+Disallow: /_internal/
+
+User-agent: Timpibot
+Allow: /
+Disallow: /_internal/
+
+User-agent: ImagesiftBot
+Allow: /
+Disallow: /_internal/
+
+User-agent: Kangaroo Bot
+Allow: /
+Disallow: /_internal/
+
+User-agent: FirecrawlAgent
+Allow: /
+Disallow: /_internal/
+
 Sitemap: https://webfolio.page/sitemap.xml
 # AI-readable summary: https://webfolio.page/llms.txt
+# Full AI-readable details: https://webfolio.page/llms-full.txt
