@@ -161,6 +161,7 @@ def head(title, desc, path, schema=None, noindex=False):
 <html lang="en" class="no-js">
 <head>
 <meta charset="UTF-8">
+<meta name="google-site-verification" content="cRhnvpj8YM-6p9qCZLpPlwIVauJi-CLM0FWnQ0ViHvE" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{t}</title>
 <meta name="description" content="{d}">
