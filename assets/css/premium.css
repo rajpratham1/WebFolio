@@ -318,3 +318,14 @@ body.motion-ready{animation:page-enter-premium .7s cubic-bezier(.16,.84,.24,1) b
   .nav .theme-toggle{height:44px;padding:0 .8rem!important;margin-left:auto!important}
   .nav .theme-toggle .theme-label{display:none!important}
 }
+
+/* ── Partnership cards ── */
+.partner-grid{max-width:920px;margin:0 auto}
+.partner-card{text-align:center;display:flex;flex-direction:column;align-items:center;gap:.9rem}
+.partner-card p{margin:0}
+.partner-logo{display:flex;flex-direction:column;align-items:center;gap:.7rem;text-decoration:none;color:var(--text)}
+.partner-logo img{width:72px;height:72px;border-radius:20px;object-fit:cover;box-shadow:0 16px 36px -14px rgba(0,0,0,.55);border:1px solid var(--glass-line)}
+.partner-mark{width:72px;height:72px;border-radius:20px;display:grid;place-items:center;font-size:2.1rem;font-weight:800;color:#fff;background:linear-gradient(135deg,#2ee6c1,#7c6cff 60%,#ff9f43);box-shadow:0 16px 36px -14px rgba(124,108,255,.65);border:1px solid var(--glass-line)}
+.partner-name{font-size:1.45rem;font-weight:800;letter-spacing:-.02em}
+.partner-card .btn{margin-top:auto}
+.partner-mark.billorax{background:linear-gradient(135deg,#ffb03a,#ff6a3d 55%,#e83e6b);box-shadow:0 16px 36px -14px rgba(255,106,61,.65)}

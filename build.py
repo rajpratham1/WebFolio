@@ -288,11 +288,18 @@ home = f'''
 </div></section>
 
 <section class="section"><div class="wrap">
-  {head_block("Free tools", "Try our products — free to use", "Practical tools we built ourselves, showing how we think about UX and engineering.")}
-  <div class="grid g3">
-    <article class="card reveal"><div class="icon" aria-hidden="true">⚡</div><h3>Aether Tools</h3><p>Productivity dashboard with weather, AQI, Pomodoro, quick tasks and utility tools.</p><a class="btn ghost" href="https://rajpratham1.github.io/Aether-Tools/" target="_blank" rel="noopener noreferrer">Open Aether Tools</a></article>
-    <article class="card reveal"><div class="icon" aria-hidden="true">🔒</div><h3>PrivyChat</h3><p>Zero-trust ephemeral messaging with encryption, stealth mode and panic controls.</p><a class="btn ghost" href="https://privy-chat.onrender.com/" target="_blank" rel="noopener noreferrer">Open PrivyChat</a></article>
-    <article class="card reveal"><div class="icon" aria-hidden="true">🧰</div><h3>All free tools</h3><p>See the full feature breakdown and links in one place.</p><a class="btn ghost" href="tools.html">Visit tools page</a></article>
+  {head_block("Partnerships", "In partnership with BilloraX and FluxSites", "We build alongside trusted product and studio partners — so your project gets deeper expertise, faster delivery and support that lasts.", True)}
+  <div class="grid g2 partner-grid">
+    <article class="card partner-card reveal">
+      <a class="partner-logo" href="https://www.billorax.live/" target="_blank" rel="noopener noreferrer" aria-label="BilloraX website"><span class="partner-mark billorax" aria-hidden="true">B</span><span class="partner-name">BilloraX</span></a>
+      <p>Smart billing and inventory platform for Indian shops — GST billing, stock alerts, udhaar tracking and WhatsApp bills.</p>
+      <a class="btn ghost" href="https://www.billorax.live/" target="_blank" rel="noopener noreferrer">Visit billorax.live</a>
+    </article>
+    <article class="card partner-card reveal">
+      <a class="partner-logo" href="https://fluxsites.online/" target="_blank" rel="noopener noreferrer" aria-label="FluxSites website"><span class="partner-mark" aria-hidden="true">F</span><span class="partner-name">FluxSites</span></a>
+      <p>Founder-led website studio for Indian businesses — premium, fast and SEO-ready websites that build instant trust.</p>
+      <a class="btn ghost" href="https://fluxsites.online/" target="_blank" rel="noopener noreferrer">Visit fluxsites.online</a>
+    </article>
   </div>
 </div></section>
 
