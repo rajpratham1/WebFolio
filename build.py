@@ -11,7 +11,7 @@ BASE = "https://webfolio.page/"
 EMAIL = "webfolio.page1@gmail.com"
 PHONE = "+91-6200892887"
 PHONE_TEL = "+916200892887"
-WA = "https://wa.me/916200892887"
+WA = "https://wa.me/916200892887?text=Hello%20WebFolio%2C%20I%20want%20a%20website%20for%20my%20business.%20Please%20share%20details%20and%20pricing."  # WhatsApp +91-6200892887 with predefined enquiry message
 GA_ID = "G-XXXXXXXXXX"          # replace with your GA4 ID
 UPDATED = "2026-12-27"
 OUT = os.path.dirname(os.path.abspath(__file__))
@@ -188,7 +188,7 @@ def head(title, desc, path, schema=None, noindex=False):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css?v=20261224b">
-<link rel="stylesheet" href="assets/css/premium.css?v=20261227c">
+<link rel="stylesheet" href="assets/css/premium.css?v=20261228a">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 {f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GA_ID}");</script>' if GA_ID != "G-XXXXXXXXXX" else ""}
 </head>
@@ -242,8 +242,9 @@ FOOTER = f'''</main>
   </div>
 </footer>
 <div class="quickbar" aria-label="Quick contact"><a href="tel:{PHONE_TEL}">Call</a><a href="{WA}" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="contact.html#start">Message</a></div>
+<div class="wa-float" data-wa-float><div class="wa-panel" id="waPanel" role="dialog" aria-label="WhatsApp chat options" hidden><div class="wa-panel-head"><div><strong>Chat with WebFolio</strong><small>Choose a topic — your message is ready to send.</small></div><button class="wa-close" type="button" aria-label="Close WhatsApp options" data-wa-close>×</button></div><div class="wa-options"><a class="wa-option" href="https://wa.me/916200892887?text=Hello%20WebFolio%2C%20I%20want%20a%20website%20for%20my%20shop.%20Please%20share%20details%2C%20pricing%20and%20timeline." target="_blank" rel="noopener noreferrer">Website for my shop<span aria-hidden="true">→</span></a><a class="wa-option" href="https://wa.me/916200892887?text=Hello%20WebFolio%2C%20I%20want%20a%20medical%20store%20/%20pharmacy%20website%20with%20licence%2C%20pharmacist%20and%20stock%20details.%20Please%20share%20details%20and%20pricing." target="_blank" rel="noopener noreferrer">Medical store website<span aria-hidden="true">→</span></a><a class="wa-option" href="https://wa.me/916200892887?text=Hello%20WebFolio%2C%20I%20want%20ERP%20/%20GST%20billing%20software%20for%20my%20shop.%20Please%20share%20details%20and%20pricing." target="_blank" rel="noopener noreferrer">ERP / billing software<span aria-hidden="true">→</span></a><a class="wa-option" href="https://wa.me/916200892887?text=Hello%20WebFolio%2C%20please%20share%20your%20website%20pricing%20starting%20at%20%E2%82%B94%2C999%20and%20what%20is%20included." target="_blank" rel="noopener noreferrer">Pricing from ₹4,999<span aria-hidden="true">→</span></a></div><p class="wa-panel-note">Replies on WhatsApp: +91-6200892887</p></div><a class="wa-btn" href="{WA}" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp with WebFolio" aria-haspopup="dialog" aria-expanded="false" aria-controls="waPanel" data-wa-toggle><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span class="wa-btn-label">WhatsApp</span><span class="wa-dot" aria-hidden="true"></span></a></div>
 <script src="assets/js/main.js?v=20261227a"></script>
-<script src="assets/js/premium.js?v=20261227a" defer></script>
+<script src="assets/js/premium.js?v=20261228a" defer></script>
 </body>
 </html>
 '''

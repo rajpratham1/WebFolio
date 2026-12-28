@@ -79,3 +79,30 @@
     btn.addEventListener('pointerleave', function () { btn.style.translate = ''; });
   });
 })();
+
+/* ── Floating WhatsApp button: open predefined chat options ── */
+(function () {
+  'use strict';
+  var root = document.querySelector('[data-wa-float]');
+  if (!root) return;
+  var btn = root.querySelector('[data-wa-toggle]');
+  var panel = root.querySelector('.wa-panel');
+  var closeBtn = root.querySelector('[data-wa-close]');
+  if (!btn || !panel) return;
+  function setOpen(open) {
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && closeBtn) closeBtn.focus();
+  }
+  btn.addEventListener('click', function (e) {
+    e.preventDefault();
+    setOpen(panel.hidden);
+  });
+  if (closeBtn) closeBtn.addEventListener('click', function () { setOpen(false); btn.focus(); });
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && !root.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) { setOpen(false); btn.focus(); }
+  });
+})();
