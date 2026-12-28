@@ -70,3 +70,5 @@ body.motion-ready{animation-fill-mode:none}
   .hero h1,.page-hero h1,.hero .lead,.page-hero p,.hero .hero-cta,.hero .cta-row,.hero-stats,.hero-visual,.hero-mock{animation:none}
   .wf-progress{display:none}
 }
+/* Hero must never sit blurred waiting for reveal */
+.hero .reveal,.page-hero .reveal{opacity:1;filter:none;transform:none}
