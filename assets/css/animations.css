@@ -72,3 +72,61 @@ body.motion-ready{animation-fill-mode:none}
 }
 /* Hero must never sit blurred waiting for reveal */
 .hero .reveal,.page-hero .reveal{opacity:1;filter:none;transform:none}
+
+/* ── v3: responsive comfort — no sideways pan on any device ──
+   Aurora glows / decorative pseudo-elements sit partly off-canvas;
+   clip only the x-axis so the page can never shift or cut sideways.
+   overflow-x:clip (not hidden) keeps the sticky header working. */
+html,body{overflow-x:clip;max-width:100%}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}
+.hero,.page-hero,.section{overflow-x:clip}
+img,svg,video,iframe{max-width:100%}
+.wrap{max-width:100%}
+.pitch-band>* ,.partner-orbit>*,.hero-grid>*,.split>*,.contact-grid>*{min-width:0}
+.pitch-mini{min-width:0;flex:1 1 130px;max-width:190px}
+.trust-groups{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.industry-grid{grid-template-columns:repeat(auto-fill,minmax(min(215px,100%),1fr))}
+.trust-strip{grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr))}
+/* Tables scroll inside their own box, never widen the page */
+.table-wrap{max-width:100%}
+table{min-width:0;width:100%}
+@media (max-width:640px){
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  th,td{white-space:normal}
+}
+/* Nav links need ~1250px; below that use the hamburger menu
+   (tablet / small laptop previously overflowed off-screen) */
+@media (max-width:1240px){
+  .nav-toggle{display:inline-flex;flex:0 0 auto}
+  .nav-links{position:fixed;inset:72px 0 auto 0;max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;flex-direction:column;align-items:stretch;gap:.2rem;padding:1rem 4vw calc(1.4rem + env(safe-area-inset-bottom));background:var(--menu-bg);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);transform:translateY(-12px);opacity:0;visibility:hidden;transition:.25s}
+  .nav-links.open{transform:none;opacity:1;visibility:visible}
+  .nav-links a{padding:.9rem 1rem;font-size:1.02rem}
+  .nav-links .btn{margin:.6rem 0 0}
+  .nav .theme-toggle{margin-left:auto!important;height:44px;padding:0 .8rem!important}
+  .nav .theme-toggle .theme-label{display:none!important}
+  .brand{flex:0 1 auto;min-width:0}
+}
+/* Small phones: comfortable padding, buttons and cards fit */
+@media (max-width:480px){
+  .pitch-band{padding:1.4rem 1.1rem;border-radius:22px}
+  .pitch-cards{gap:.6rem}
+  .pitch-mini{flex-basis:118px;padding:1rem .6rem}
+  .partner-logo-wrap{width:88px;height:88px}
+  .partner-logo-wrap.wide{width:min(168px,72vw)}
+  .partner-logo-wrap.center{width:100px;height:100px}
+  .wa-float{right:12px}
+  .wf-top{left:12px;bottom:calc(86px + env(safe-area-inset-bottom))}
+  .hero-stats{padding:1rem .9rem}
+  .btn-row .btn,.hero-cta .btn{flex:1 1 auto;text-align:center;justify-content:center}
+}
+@media (max-width:360px){
+  .brand .bn{font-size:1.05rem}
+  .pitch-mini{flex-basis:100%}
+  .pitch-plus{transform:rotate(90deg)}
+}
+/* Grid children may shrink instead of forcing the page wider */
+:where(.g2,.g3,.g4,.steps,.bento,.kpis,.career-grid,.career-steps,.foot-grid,.form,.hero-grid,.split)>*{min-width:0}
+@media (max-width:640px){
+  .steps{grid-template-columns:1fr!important} /* beats inline 3-col on About */
+  th,td{padding:.7rem .65rem;font-size:.88rem;overflow-wrap:anywhere}
+}

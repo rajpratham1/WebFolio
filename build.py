@@ -189,7 +189,7 @@ def head(title, desc, path, schema=None, noindex=False):
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css?v=20261224b">
 <link rel="stylesheet" href="assets/css/premium.css?v=20261228a">
-<link rel="stylesheet" href="assets/css/animations.css?v=20261228d">
+<link rel="stylesheet" href="assets/css/animations.css?v=20261228e">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 {f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GA_ID}");</script>' if GA_ID != "G-XXXXXXXXXX" else ""}
 </head>
