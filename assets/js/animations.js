@@ -4,7 +4,7 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ── Typing effect: types/deletes the hero's existing highlighted word ── */
-  var heroWord = document.querySelector('.hero h1 .grad, h1 .grad');
+  var heroWord = null; /* v2 rotating typing below replaces this */
   if (heroWord && !reduce) {
     var word = heroWord.textContent.trim();
     if (word) {
@@ -86,4 +86,25 @@
   top.addEventListener('click', function () {
     scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   });
+})();
+
+/* v2 additions */
+(function(){
+  'use strict';
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  /* Scroll progress bar */
+  var bar=document.createElement('div');bar.className='wf-progress';document.body.appendChild(bar);
+  var tick=false;
+  function upd(){var h=document.documentElement;var max=h.scrollHeight-innerHeight;bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';tick=false;}
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});upd();
+  /* Rotating typing words in hero (template style) */
+  var el=document.querySelector('.hero h1 .grad, h1 .grad');
+  if(el){el.classList.add('typing-word');
+    var words=['premium','modern','fast','trusted'];var wi=0;
+    setInterval(function(){
+      wi=(wi+1)%words.length;var w=words[wi];var i=el.textContent.trim().length;
+      var del=setInterval(function(){i--;el.textContent=el.textContent.slice(0,i)||'\u00a0';
+        if(i<=0){clearInterval(del);var j=0;var type=setInterval(function(){j++;el.textContent=w.slice(0,j);if(j>=w.length)clearInterval(type);},80);}},40);
+    },3400);
+  }
 })();
