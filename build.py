@@ -192,6 +192,7 @@ def head(title, desc, path, schema=None, noindex=False):
 <link rel="stylesheet" href="assets/css/animations.css?v=20261228e">
 <link rel="stylesheet" href="assets/css/nav.css?v=20270102a">
 <link rel="stylesheet" href="assets/css/polish.css?v=20270102b">
+<link rel="stylesheet" href="assets/css/motion.css?v=20270102c">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 {f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GA_ID}");</script>' if GA_ID != "G-XXXXXXXXXX" else ""}
 </head>
@@ -302,6 +303,7 @@ FOOTER = f'''</main>
 <script src="assets/js/animations.js?v=20261228d" defer></script>
 <script src="assets/js/nav.js?v=20270102a" defer></script>
 <script src="assets/js/polish.js?v=20270102b" defer></script>
+<script src="assets/js/motion.js?v=20270102c" defer></script>
 </body>
 </html>
 '''

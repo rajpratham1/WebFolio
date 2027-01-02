@@ -207,6 +207,7 @@ def shell(title, desc, path, body, schema_extra=None, breadcrumb=None):
 <link rel="stylesheet" href="/assets/css/security.css?v=20270102a">
 <link rel="stylesheet" href="/assets/css/nav.css?v=20270102a">
 <link rel="stylesheet" href="/assets/css/polish.css?v=20270102b">
+<link rel="stylesheet" href="/assets/css/motion.css?v=20270102c">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -248,6 +249,7 @@ def shell(title, desc, path, body, schema_extra=None, breadcrumb=None):
 <script src="/assets/js/security.js?v=20270102a" defer></script>
 <script src="/assets/js/nav.js?v=20270102a" defer></script>
 <script src="/assets/js/polish.js?v=20270102b" defer></script>
+<script src="/assets/js/motion.js?v=20270102c" defer></script>
 </body>
 </html>
 '''

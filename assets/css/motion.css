@@ -1,0 +1,134 @@
+/* WebFolio centralized motion system — continuous premium motion.
+   Native CSS/SVG only. Transform/opacity only, theme-variable driven,
+   content never depends on animation to be visible. Loaded last. */
+:root{
+  --mo-micro:160ms;--mo-hover:260ms;--mo-reveal:620ms;--mo-hero:900ms;
+  --mo-ease:cubic-bezier(.16,.84,.24,1);--mo-ease-soft:cubic-bezier(.33,1,.68,1);
+}
+@keyframes mo-drift{from{transform:translate3d(-4%,-3%,0) rotate(0deg)}to{transform:translate3d(4%,3%,0) rotate(6deg)}}
+@keyframes mo-float-a{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-11px) rotate(.4deg)}}
+@keyframes mo-float-b{0%,100%{transform:translateY(-6px)}50%{transform:translateY(7px)}}
+@keyframes mo-orbit{to{transform:rotate(360deg)}}
+@keyframes mo-orbit-rev{to{transform:rotate(-360deg)}}
+@keyframes mo-flow{to{stroke-dashoffset:-28}}
+@keyframes mo-grid-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(44px,44px,0)}}
+@keyframes mo-pulse-soft{0%,100%{opacity:.45;transform:scale(1)}50%{opacity:.9;transform:scale(1.06)}}
+@keyframes mo-sheen{from{transform:translateX(-130%) skewX(-18deg)}to{transform:translateX(230%) skewX(-18deg)}}
+
+/* ── Continuous ambient background: slow gradient field, fixed, behind all ── */
+.motion-ambient{position:fixed;inset:-18%;z-index:-2;pointer-events:none;overflow:hidden}
+.motion-ambient::before{content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(38rem 26rem at 14% 10%,color-mix(in srgb,var(--a) 13%,transparent),transparent 65%),
+    radial-gradient(34rem 24rem at 86% 22%,color-mix(in srgb,var(--c) 12%,transparent),transparent 65%),
+    radial-gradient(30rem 22rem at 55% 92%,color-mix(in srgb,var(--b) 8%,transparent),transparent 65%);
+  animation:mo-drift 28s var(--mo-ease-soft) infinite alternate}
+.motion-ambient::after{content:"";position:absolute;width:26rem;height:26rem;right:4%;top:34%;
+  border:1.5px dashed color-mix(in srgb,var(--a) 22%,transparent);border-radius:50%;
+  animation:mo-orbit 72s linear infinite}
+.motion-cursor{position:fixed;left:0;top:0;width:34rem;height:34rem;margin:-17rem 0 0 -17rem;
+  border-radius:50%;pointer-events:none;z-index:0;opacity:0;transition:opacity .5s ease;
+  background:radial-gradient(circle,color-mix(in srgb,var(--a) 9%,transparent),transparent 62%)}
+.motion-cursor.on{opacity:1}
+
+/* ── Hero technical grid drift + floating layers (varied durations) ── */
+.hero,.page-hero,.sec-hero{position:relative}
+.hero::before,.sec-hero::before{content:"";position:absolute;inset:-44px;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(color-mix(in srgb,var(--text) 4.5%,transparent) 1px,transparent 1px),
+    linear-gradient(90deg,color-mix(in srgb,var(--text) 4.5%,transparent) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(70% 80% at 60% 30%,#000 30%,transparent 78%);
+  mask-image:radial-gradient(70% 80% at 60% 30%,#000 30%,transparent 78%);
+  animation:mo-grid-drift 22s linear infinite}
+.pitch-mini.float-a{animation:mo-float-a 6.5s var(--mo-ease-soft) infinite}
+.pitch-mini.float-b{animation:mo-float-b 8s var(--mo-ease-soft) infinite}
+.chip-float{animation:mo-float-b 7s var(--mo-ease-soft) infinite}
+.hero .pill,.sec-hero .pill{animation:mo-pulse-soft 5.5s ease-in-out infinite}
+.tech-chip{transition:transform var(--mo-hover) var(--mo-ease),border-color var(--mo-hover) ease}
+.tech-chip:nth-child(odd){animation:mo-float-b 9s var(--mo-ease-soft) infinite}
+.tech-chip:nth-child(even){animation:mo-float-a 11s var(--mo-ease-soft) infinite}
+.tech-chip:hover{animation-play-state:paused;transform:translateY(-3px)}
+
+/* ── Scroll reveals: varied by element type, staggered via --mo-i ── */
+.mo-reveal{opacity:0;transform:translateY(22px);transition:opacity var(--mo-reveal) var(--mo-ease),transform var(--mo-reveal) var(--mo-ease);
+  transition-delay:calc(var(--mo-i,0)*70ms)}
+.mo-reveal.mo-left{transform:translateX(-26px)}
+.mo-reveal.mo-scale{transform:scale(.96) translateY(10px)}
+.mo-reveal.mo-in{opacity:1;transform:none}
+.no-js .mo-reveal{opacity:1;transform:none}
+
+/* ── Cards & images: depth, border light, image mask/zoom ── */
+.card,.industry-card,.sec-step{transition:transform var(--mo-hover) var(--mo-ease),border-color var(--mo-hover) ease,box-shadow var(--mo-hover) ease}
+@media (hover:hover) and (pointer:fine){
+  .card:hover,.industry-card:hover,.sec-step:hover{transform:translateY(-5px);
+    border-color:color-mix(in srgb,var(--a) 45%,var(--line));box-shadow:0 18px 40px -22px color-mix(in srgb,var(--a) 55%,transparent)}
+  .card .icon,.industry-icon{transition:transform .38s var(--mo-ease)}
+  .card:hover .icon,.industry-card:hover .industry-icon{transform:translateY(-3px) rotate(-7deg) scale(1.07)}
+}
+.app-card img,.partner-card img,.stage img{transition:transform .8s var(--mo-ease)}
+@media (hover:hover) and (pointer:fine){.app-card:hover img{transform:scale(1.035)}}
+
+/* ── Buttons: sheen sweep + arrow travel (predictable click target) ── */
+.btn{position:relative;overflow:hidden;transition:transform var(--mo-micro) var(--mo-ease),box-shadow var(--mo-hover) ease,background var(--mo-hover) ease}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,#fff 26%,transparent),transparent);
+  transform:translateX(-130%) skewX(-18deg)}
+@media (hover:hover) and (pointer:fine){.btn:hover::after{animation:mo-sheen .7s var(--mo-ease)}}
+.btn:active{transform:translateY(1px) scale(.985)}
+
+/* ── Steps / timeline: progressive connector line ── */
+.steps,.sec-steps{position:relative}
+.step,.sec-step{position:relative}
+.step::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;
+  background:linear-gradient(90deg,var(--a),var(--c));transform:scaleX(0);transform-origin:left;
+  transition:transform .9s var(--mo-ease) calc(var(--mo-i,0)*140ms)}
+.step.mo-in::before,.step.in::before{transform:scaleX(1)}
+
+/* ── Security: rotating layers, SVG data-flow, scanning accent ── */
+.sec-diagram{position:relative;overflow:hidden}
+.sec-diagram::before{content:"";position:absolute;width:19rem;height:19rem;right:-7rem;top:-7rem;border-radius:50%;
+  border:1.5px dashed color-mix(in srgb,var(--a) 34%,transparent);pointer-events:none;animation:mo-orbit 54s linear infinite}
+.sec-diagram::after{content:"";position:absolute;width:12rem;height:12rem;right:-3.5rem;top:-3.5rem;border-radius:50%;
+  border:1.5px dotted color-mix(in srgb,var(--c) 36%,transparent);pointer-events:none;animation:mo-orbit-rev 40s linear infinite}
+.sec-diagram svg path,.sec-diagram svg line{stroke-dasharray:5 4;animation:mo-flow 1.6s linear infinite}
+.sec-diagram svg circle{animation:mo-pulse-soft 3.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.sec-item{transition:transform var(--mo-hover) var(--mo-ease)}
+@media (hover:hover) and (pointer:fine){.sec-item:hover{transform:translateX(6px)}}
+.sec-num{display:inline-block;transition:transform .38s var(--mo-ease)}
+.sec-item:hover .sec-num{transform:rotate(-8deg) scale(1.12)}
+
+/* ── Contact: calm ambient, refined focus (distraction-free) ── */
+body[data-motion-page="contact"] .motion-ambient::after{display:none}
+.field input,.field textarea,.field select,.sec-form input,.sec-form textarea,.sec-form select{
+  transition:border-color var(--mo-hover) ease,box-shadow var(--mo-hover) ease,transform var(--mo-micro) var(--mo-ease)}
+.field input:focus,.field textarea:focus,.field select:focus,
+.sec-form input:focus,.sec-form textarea:focus,.sec-form select:focus{
+  border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 22%,transparent);outline:none}
+
+/* ── Footer micro-motion ── */
+.foot-grid a{position:relative}
+.foot-brand img{transition:transform .5s var(--mo-ease)}
+.foot-brand:hover img{transform:rotate(-8deg) scale(1.06)}
+
+/* ── Pause everything continuous when offscreen / tab hidden ── */
+.mo-paused,.mo-paused *,body.mo-hidden .motion-ambient::before,body.mo-hidden .motion-ambient::after,
+body.mo-hidden .hero::before,body.mo-hidden .sec-hero::before{animation-play-state:paused!important}
+
+/* ── Mobile: lighter continuous motion, no cursor/tilt ── */
+@media (max-width:820px){
+  .motion-ambient::after{display:none}
+  .motion-ambient::before{animation-duration:36s}
+  .hero::before,.sec-hero::before{animation-duration:34s;opacity:.6}
+  .tech-chip{animation:none}
+  .mo-reveal{transform:translateY(14px);transition-duration:480ms}
+  .mo-reveal.mo-left{transform:translateY(14px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .motion-ambient,.motion-cursor{display:none!important}
+  .hero::before,.sec-hero::before,.pitch-mini,.chip-float,.tech-chip,.hero .pill,.sec-hero .pill,
+  .sec-diagram::before,.sec-diagram::after,.sec-diagram svg path,.sec-diagram svg line,
+  .sec-diagram svg circle,.btn:hover::after{animation:none!important}
+  .mo-reveal{opacity:1;transform:none;transition:none}
+  .step::before{transform:scaleX(1);transition:none}
+  .card:hover,.industry-card:hover,.sec-step:hover,.sec-item:hover,.btn:active{transform:none}
+}
