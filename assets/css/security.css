@@ -1,0 +1,50 @@
+/* WebFolio Security — editorial, restrained, theme-aware (uses styles.css vars) */
+.sec-eyebrow{font:700 .78rem 'Space Grotesk',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,#2ee6c1)}
+.sec-hero{padding:clamp(3rem,7vw,6rem) 0 clamp(2.5rem,5vw,4rem);border-bottom:1px solid var(--line)}
+.sec-hero h1{font:700 clamp(2.2rem,5.5vw,4rem)/1.08 'Space Grotesk',sans-serif;letter-spacing:-.03em;margin:.8rem 0 1.1rem;max-width:16ch}
+.sec-hero .lead{max-width:62ch}
+.sec-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.sec-diagram{border:1px solid var(--line-2);border-radius:18px;padding:1.4rem;background:var(--bg-2)}
+.sec-diagram svg{width:100%;height:auto;display:block}
+.sec-diagram figcaption{color:var(--muted);font-size:.88rem;margin-top:.9rem}
+.sec-crumbs{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;color:var(--muted);font-size:.9rem;margin-bottom:1.2rem}
+.sec-crumbs a{color:var(--muted)} .sec-crumbs [aria-current]{color:var(--text);font-weight:700}
+.sec-section{padding:clamp(2.6rem,6vw,4.5rem) 0;border-bottom:1px solid var(--line)}
+.sec-section h2{font:700 clamp(1.7rem,3.6vw,2.6rem)/1.15 'Space Grotesk',sans-serif;letter-spacing:-.025em;margin:.6rem 0 1rem;max-width:24ch}
+.sec-section h3{font:700 1.12rem 'Space Grotesk',sans-serif;margin:0 0 .45rem}
+.sec-cols{display:grid;grid-template-columns:repeat(2,1fr);gap:0 3rem}
+.sec-item{padding:1.35rem 0;border-top:1px solid var(--line)}
+.sec-item p{color:var(--muted);margin:.3rem 0 0;max-width:58ch}
+.sec-item a{font-weight:700}
+.sec-num{font:700 .8rem 'Space Grotesk',sans-serif;color:var(--accent,#2ee6c1);letter-spacing:.12em}
+.sec-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;counter-reset:step}
+.sec-step{border:1px solid var(--line);border-radius:16px;padding:1.4rem;background:var(--card)}
+.sec-step p{color:var(--muted);margin:.35rem 0 0}
+.sec-split{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+.sec-list{list-style:none;padding:0;margin:0}
+.sec-list li{padding:.85rem 0;border-top:1px solid var(--line);color:var(--soft)}
+.sec-list li strong{color:var(--text)}
+.sec-tech{display:flex;flex-wrap:wrap;gap:.55rem;padding:0;list-style:none;margin:1.2rem 0 0}
+.sec-tech li{border:1px solid var(--line-2);border-radius:999px;padding:.45rem .95rem;font-weight:600;font-size:.92rem;color:var(--soft);background:var(--card)}
+.sec-faq details{border-top:1px solid var(--line);padding:1.1rem 0}
+.sec-faq summary{cursor:pointer;font-weight:700;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.sec-faq summary::-webkit-details-marker{display:none}
+.sec-faq summary::after{content:"+";font-size:1.3rem;line-height:1;color:var(--accent,#2ee6c1)}
+.sec-faq details[open] summary::after{content:"–"}
+.sec-faq p{color:var(--muted);max-width:72ch;margin:.7rem 0 0}
+.sec-cta{padding:clamp(3rem,6vw,5rem) 0;text-align:left}
+.sec-cta h2{font:700 clamp(1.9rem,4.5vw,3.2rem)/1.12 'Space Grotesk',sans-serif;letter-spacing:-.03em;max-width:20ch;margin:.6rem 0 1rem}
+.sec-form{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.sec-form .full{grid-column:1/-1}
+.sec-form label{display:block;font-weight:700;margin-bottom:.4rem}
+.sec-form .hint{color:var(--muted);font-size:.88rem;margin-top:.35rem}
+.sec-consent{display:flex;gap:.7rem;align-items:flex-start;color:var(--soft)}
+.sec-consent input{width:auto;margin-top:.3rem}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.status.err{color:#ff7a7a}.status.ok{color:var(--accent,#2ee6c1)}
+:focus-visible{outline:3px solid var(--accent,#2ee6c1);outline-offset:3px}
+.sec-reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.sec-reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.sec-reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:900px){.sec-grid,.sec-split{grid-template-columns:1fr}.sec-steps{grid-template-columns:1fr 1fr}.sec-cols{grid-template-columns:1fr}}
+@media (max-width:620px){.sec-steps,.sec-form{grid-template-columns:1fr}.sec-hero h1{font-size:2.15rem}}

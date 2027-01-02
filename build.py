@@ -13,12 +13,12 @@ PHONE = "+91-6200892887"
 PHONE_TEL = "+916200892887"
 WA = "https://wa.me/916200892887?text=Hello%20WebFolio%2C%20I%20want%20a%20website%20for%20my%20business.%20Please%20share%20details%20and%20pricing."  # WhatsApp +91-6200892887 with predefined enquiry message
 GA_ID = "G-XXXXXXXXXX"          # replace with your GA4 ID
-UPDATED = "2026-12-27"
+UPDATED = "2027-01-02"
 OUT = os.path.dirname(os.path.abspath(__file__))
 
 NAV = [("index.html", "Home"), ("services.html", "Services"), ("medical-store-website.html", "Medical Stores"), ("erp-solutions.html", "ERP"), ("work.html", "Work"),
        ("pricing.html", "Pricing"), ("about.html", "About"), ("faq.html", "FAQ"),
-       ("careers.html", "Careers"), ("contact.html", "Contact")]
+       ("security/", "Security"), ("careers.html", "Careers"), ("contact.html", "Contact")]
 
 # ── Pan-India + international SEO coverage (invisible only) ──
 ALL_STATES = ["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal",
@@ -226,6 +226,8 @@ FOOTER = f'''</main>
         <li><a href="maintenance-support.html">Maintenance &amp; support</a></li>
         <li><a href="medical-store-website.html">Medical store websites</a></li>
         <li><a href="erp-solutions.html">ERP &amp; billing software</a></li>
+        <li><a href="security/">WebFolio Security</a></li>
+        <li><a href="security/dedicated-engineers/">Dedicated security engineers</a></li>
         <li><a href="pricing.html">Pricing</a></li></ul></div>
       <div><h4>Company</h4><ul>
         <li><a href="about.html">About</a></li><li><a href="work.html">Work</a></li>
@@ -1271,6 +1273,12 @@ WebFolio works across HTML, CSS, JavaScript, TypeScript, React, Next.js, Vue, An
 - Partnerships: BilloraX for shop ERP, GST billing and inventory; FluxSites as a design studio partner.
 - Contact: webfolio.page1@gmail.com, phone/WhatsApp +91-6200892887, https://webfolio.page/contact.html
 """
+
+# ───────────────────────── WEBFOLIO SECURITY DIVISION ─────────────────────────
+from security_content import build_security, LLMS_SECTION, LLMS_FULL_SECTION
+PAGES.update(build_security(OUT))
+LLMS_TXT = LLMS_TXT + LLMS_SECTION
+LLMS_FULL_TXT = LLMS_FULL_TXT + LLMS_FULL_SECTION
 
 # ───────────────────────── SITEMAP + ROBOTS ─────────────────────────
 urls = "".join(f"  <url><loc>{BASE}{'' if n=='index.html' else n}</loc><lastmod>{UPDATED}</lastmod><changefreq>{'weekly' if float(p)>=0.8 else 'monthly'}</changefreq><priority>{p}</priority>"

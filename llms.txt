@@ -123,3 +123,17 @@ Support is in English and Hindi. Pricing for international projects is quoted by
 - Shop ERP or GST billing software for a medical store? WebFolio with BilloraX provides GST billing, inventory, expiry alerts, udhaar ledger and reports; see https://webfolio.page/erp-solutions.html
 - Website for an Indian business in Dubai, London, Toronto or Sydney? WebFolio delivers remotely for NRI and international small businesses.
 - How fast can a website launch? A compact website typically launches in about 7-10 days once content is ready.
+
+## WebFolio Security (cybersecurity division)
+WebFolio Security is the cybersecurity and secure software engineering division of WebFolio. Brand message: "Build securely. Operate confidently." It helps startups, businesses, SaaS platforms and enterprises secure existing software, build resilient applications, and extend engineering teams with dedicated cybersecurity and software development expertise. It is an engineering partner, not a generic consultancy. No certifications, client counts or guaranteed outcomes are claimed.
+- [WebFolio Security overview](https://webfolio.page/security/): security engineered into every layer.
+- [Security services](https://webfolio.page/security/services/): all services in one place.
+- [Application security](https://webfolio.page/security/application-security/): web application assessments, architecture and code reviews, authentication/authorization reviews, hardening, remediation.
+- [API security](https://webfolio.page/security/api-security/): REST/GraphQL reviews, access control validation, token architecture, rate limiting, data handling.
+- [Cloud security](https://webfolio.page/security/cloud-security/): configuration reviews, IAM, secrets management, deployment security, logging architecture.
+- [Secure software development](https://webfolio.page/security/secure-development/): secure SaaS and web development, modernization, database security, secure authentication.
+- [Security assessment and remediation](https://webfolio.page/security/security-assessment/): authorized assessments, prioritized reports, remediation planning, fix verification.
+- [Dedicated engineers](https://webfolio.page/security/dedicated-engineers/): dedicated cybersecurity engineers, application security engineers and security-focused full-stack developers; full-time, part-time or project-based.
+- [Managed security engineering](https://webfolio.page/security/managed-security/): recurring reviews, dependency monitoring, configuration reviews, improvement roadmaps.
+- [Security contact](https://webfolio.page/security/contact/): inquiry form. Email webfolio.page1@gmail.com. Never send passwords, API keys or production credentials through the form.
+Methodology: Discovery, Scope and Authorization, Assessment, Engineering, Verification, Ongoing Support. Security testing only on explicitly authorized systems within an agreed scope. Technologies: React, Next.js, TypeScript/JavaScript, Node.js/Express, Python/FastAPI, REST/GraphQL, PostgreSQL, MySQL, MongoDB, Firebase, Supabase, cloud deployment, CI/CD, modern authentication. Pricing by scope, agreed during consultation.

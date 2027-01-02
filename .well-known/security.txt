@@ -1,0 +1,4 @@
+Contact: mailto:webfolio.page1@gmail.com
+Expires: 2028-01-02T00:00:00.000Z
+Preferred-Languages: en, hi
+Canonical: https://webfolio.page/.well-known/security.txt
