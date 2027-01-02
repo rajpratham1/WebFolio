@@ -191,6 +191,7 @@ def head(title, desc, path, schema=None, noindex=False):
 <link rel="stylesheet" href="assets/css/premium.css?v=20261228a">
 <link rel="stylesheet" href="assets/css/animations.css?v=20261228e">
 <link rel="stylesheet" href="assets/css/nav.css?v=20270102a">
+<link rel="stylesheet" href="assets/css/polish.css?v=20270102b">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 {f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GA_ID}");</script>' if GA_ID != "G-XXXXXXXXXX" else ""}
 </head>
@@ -258,9 +259,9 @@ FOOTER = f'''</main>
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid">
-      <div>
+      <div class="foot-brand">
         <a class="brand" href="index.html"><img src="assets/logo/webfolio-mark.svg" alt="" width="34" height="34"><span class="bn">Web<b>Folio</b></span></a>
-        <p style="margin-top:1rem;max-width:36ch">We create. We develop. We maintain. Websites, Android apps and long-term support from one dependable team.</p>
+        <p>We create. We develop. We maintain. Software development and cybersecurity services for businesses across India — websites, Android apps, ERP and long-term support from one dependable team.</p>
       </div>
       <div><h4>Services</h4><ul>
         <li><a href="website-development.html">Website development</a></li>
@@ -268,13 +269,21 @@ FOOTER = f'''</main>
         <li><a href="maintenance-support.html">Maintenance &amp; support</a></li>
         <li><a href="medical-store-website.html">Medical store websites</a></li>
         <li><a href="erp-solutions.html">ERP &amp; billing software</a></li>
-        <li><a href="security/">WebFolio Security</a></li>
-        <li><a href="security/dedicated-engineers/">Dedicated security engineers</a></li>
         <li><a href="pricing.html">Pricing</a></li></ul></div>
+      <div><h4>Security</h4><ul>
+        <li><a href="security/">Security overview</a></li>
+        <li><a href="security/application-security/">Application security</a></li>
+        <li><a href="security/api-security/">API security</a></li>
+        <li><a href="security/security-assessment/">Security assessment</a></li>
+        <li><a href="security/secure-development/">Secure development</a></li>
+        <li><a href="security/dedicated-engineers/">Dedicated engineers</a></li>
+        <li><a href="security/managed-security/">Managed security</a></li></ul></div>
       <div><h4>Company</h4><ul>
         <li><a href="about.html">About</a></li><li><a href="work.html">Work</a></li>
-        <li><a href="careers.html">Careers</a></li><li><a href="tools.html">Free tools</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
-      <div><h4>Talk to us</h4><ul>
+        <li><a href="careers.html">Careers</a></li><li><a href="faq.html">FAQ</a></li>
+        <li><a href="tools.html">Free tools</a></li></ul></div>
+      <div class="foot-contact"><h4>Talk to us</h4><ul>
+        <li><a href="contact.html#start">Start a project</a></li>
         <li><a href="mailto:{EMAIL}">Email</a></li>
         <li><a href="tel:{PHONE_TEL}">{PHONE}</a></li>
         <li><a href="{WA}" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
@@ -292,6 +301,7 @@ FOOTER = f'''</main>
 <script src="assets/js/premium.js?v=20261228a" defer></script>
 <script src="assets/js/animations.js?v=20261228d" defer></script>
 <script src="assets/js/nav.js?v=20270102a" defer></script>
+<script src="assets/js/polish.js?v=20270102b" defer></script>
 </body>
 </html>
 '''
@@ -346,7 +356,7 @@ home = f'''
   <div class="reveal">
     <span class="eyebrow">Websites from ₹4,999 · ERP · Android apps</span>
     <h1>Digital products that look <span class="grad">premium</span> and work for your business.</h1>
-    <p class="lead">Need a website or an Android app? Websites start at just <strong>₹4,999</strong>, with the final price based on your work. We design, develop, launch and maintain it — fast on every device, clear for your customers, and built to keep growing with you.</p>
+    <p class="lead">Need a website or an Android app? Websites start at just <strong>₹4,999</strong>, with the final price based on your work. We design, develop, launch and maintain it for businesses across India — fast on every device, clear for your customers, and built to keep growing with you.</p>
     <div class="btn-row"><a class="btn" href="contact.html#start">Start your project</a><a class="btn ghost" href="work.html">See our work</a></div>
     <div class="hero-stats">
       <div><b data-count="7" data-suffix=" days">7 days</b><span>Fastest launch cycle</span></div>
@@ -395,6 +405,7 @@ home = f'''
     {card("🧾", "ERP &amp; billing software", "Shop ERP with GST billing, inventory, udhaar ledger, staff roles and reports — powered with BilloraX.", '<p style="margin-top:1rem"><a href="erp-solutions.html">Explore ERP →</a></p>')}
     {card("💊", "Medical store websites", "Licence, pharmacist, stock updates, WhatsApp ordering and a clickable demo.", '<p style="margin-top:1rem"><a href="medical-store-website.html">See medical page →</a></p>')}
     {card("🎨", "Redesign", "Turn an outdated site into a clear, trustworthy and faster one.")}
+    {card("🛡️", "Cybersecurity &amp; secure engineering", "Application and API security, security assessments, remediation and dedicated security engineers through WebFolio Security.", '<p style="margin-top:1rem"><a href="security/">Explore WebFolio Security →</a></p>')}
     {card("💻", "Dashboards &amp; iOS-ready UI", "Desktop workflows and iPhone/iPad interface design with the same brand.")}
   </div>
 </div></section>
@@ -472,8 +483,8 @@ home = f'''
 
 {cta_band()}
 '''
-build("index.html", "WebFolio — Website & Android App Development Studio",
-      "Medical store and pharmacy websites built to the UP FSDA rule checklist — drug licence, pharmacist profile and weekly stock updates. Serving Champaran, Sugauli, Motihari, Bettiah, Muzaffarpur, Bihar and Uttar Pradesh, plus website and Android app development. Medical store and pharmacy websites for Maharashtra (Mumbai, Pune, Nagpur, Nashik, Thane), Delhi, Haryana and all of India. Websites starting at ₹4,999, plus ERP and GST billing software with BilloraX for shops and medical stores.",
+build("index.html", "WebFolio | Software Development & Cybersecurity Services in India",
+      "WebFolio provides custom software and web development, cybersecurity services and dedicated developers for businesses across India. Websites from ₹4,999.",
       home, prio="1.0")
 
 # ───────────────────────── SERVICES ─────────────────────────
@@ -532,8 +543,8 @@ services = page_hero("Services", "From fast landing pages to full business platf
 </div></section>
 {cta_band()}
 '''
-build("services.html", "Services — Websites, Android Apps & Maintenance | WebFolio",
-      "Medical store and pharmacy websites, website development, Android apps and maintenance for Bihar (Champaran, Motihari, Bettiah, Muzaffarpur) and Uttar Pradesh. See the process, inclusions and support levels. Also serving medical shops and pharmacies across Maharashtra, Delhi, Haryana and pan India.",
+build("services.html", "Software Development Services in India | WebFolio",
+      "Software development services in India: custom websites, Android apps, ERP and GST billing, medical store websites, maintenance and cybersecurity through WebFolio Security.",
       services, prio="0.9", schema={"@context":"https://schema.org","@type":"Service","name":"Website and Android app development","provider":{"@type":"Organization","name":"WebFolio Studio"},"areaServed":[{"@type":"Country","name":"India"},"Bihar","Uttar Pradesh","Maharashtra","Delhi","Haryana","Mumbai","Pune","Nagpur","Nashik","Thane","Navi Mumbai","New Delhi","Gurugram","Faridabad","Noida","Lucknow","Patna"],"serviceType":["ERP software development","Shop ERP and GST billing software","Medical store website development","Pharmacy website development","Website development","Android app development","Website maintenance","Medical store website development in Maharashtra","Pharmacy website development in Maharashtra","Chemist shop website development","Medical store website development in Delhi","Medical store website development in Haryana"]})
 
 # ───────────────────────── WORK ─────────────────────────
@@ -629,7 +640,7 @@ pricing = page_hero("Pricing", "Websites starting at ₹4,999.",
 {cta_band("Get a clear quote for your project", "Share your requirement and budget range. We’ll reply with a practical recommendation — not a generic package.", "Request a quote")}
 '''
 build("pricing.html", "Pricing — Websites Starting at ₹4,999 | WebFolio",
-      "Starter, Growth and Pro website and app packages with transparent pricing, including medical store and pharmacy websites for the UP FSDA rule. No hidden charges. Medical shop websites for Maharashtra, Delhi, Haryana, Uttar Pradesh, Bihar and pan India. Website development starting at ₹4,999 in India; ERP and GST billing software priced by scope.", pricing)
+      "Transparent website pricing in India from ₹4,999, with Android app, ERP, medical store website and maintenance plans. Final price agreed by scope, no hidden charges.", pricing)
 
 # ───────────────────────── ABOUT ─────────────────────────
 TECH_GROUPS = [
@@ -812,7 +823,7 @@ contact = page_hero("Contact", "Share your brief and get a clear plan.",
 </div></section>
 '''
 build("contact.html", "Contact & Start a Project | WebFolio",
-      "Contact WebFolio for website development, medical store and pharmacy websites (UP FSDA rule ready), Android apps or maintenance. Get a clear plan within 24 hours. Serving Maharashtra, Delhi, Haryana, Uttar Pradesh, Bihar and all India.", contact)
+      "Contact WebFolio for software development, cybersecurity services, dedicated developers, medical store websites or ERP in India. Clear plan within 24 hours.", contact)
 
 # ───────────────────────── INTENT LANDING PAGES ─────────────────────────
 def landing(name, title, desc, eyebrow, h1, lead, why, items, faq_pairs):
@@ -828,7 +839,7 @@ def landing(name, title, desc, eyebrow, h1, lead, why, items, faq_pairs):
     build(name, title, desc, body, active="services.html", prio="0.7")
 
 landing("website-development.html", "Website Development Services | WebFolio",
-  "Responsive, fast, conversion-focused website development for businesses, including medical store and pharmacy websites built to the Uttar Pradesh FSDA website rule — drug licence, pharmacist and weekly stock details. Medical shop and chemist websites across Maharashtra, Delhi, Haryana and pan India.",
+  "Web development company in India for custom business, shop and portfolio websites — responsive, fast, SEO-ready and secure, with medical store websites included.",
   "Website development", "Websites built with clear business intent.",
   "We build responsive, fast, conversion-focused websites for businesses that want measurable growth — from compact landing pages to multi-page platforms.",
   ["A website is often the first impression customers get. We structure every page around one goal: helping visitors take action.",
@@ -836,7 +847,7 @@ landing("website-development.html", "Website Development Services | WebFolio",
   ["Custom, brand-matched design", "Responsive on every device", "SEO metadata, schema and sitemap", "Forms, WhatsApp and call actions", "Performance and accessibility QA", "Handoff and launch support"],
   [("How long does it take?", "Landing pages: 7–10 days. Multi-page sites: 2–4 weeks."), ("Can you redesign my current site?", "Yes — we can restructure content, improve speed and refresh the design.")])
 landing("android-app-development.html", "Android App Development (APK) | WebFolio",
-  "Reliable, user-friendly Android APK apps — service workflows, dashboards and business tools.",
+  "Android application development services in India: lightweight, reliable apps for services, sales and operations, matched to your website brand.",
   "Android app development", "Android apps people actually enjoy using.",
   "From service workflows to operational dashboards, we design Android APK apps that are reliable, lightweight and easy to use.",
   ["App-first access suits teams in the field and customers on the move. We focus on practical features and smooth flow.",
@@ -844,7 +855,7 @@ landing("android-app-development.html", "Android App Development (APK) | WebFoli
   ["Clean Material-style interface", "Lightweight, stable builds", "API and push-notification ready", "Scalable structure for future modules", "Matching website identity (optional)", "Maintenance and update support"],
   [("Do you also build the website?", "Yes — we can deliver a website and Android app together with a consistent brand."), ("Can the app grow later?", "Yes. We structure apps in modules so features can be added in phases.")])
 landing("maintenance-support.html", "Website Maintenance & Support | WebFolio",
-  "Monthly website and app maintenance: fixes, updates, QA checks and performance monitoring.",
+  "Website maintenance and managed support in India: fixes, security-minded updates, speed checks, content refreshes and monthly health reviews.",
   "Maintenance & support", "Keep your product fast, secure and current.",
   "We provide monthly maintenance with fixes, updates, QA checks and performance monitoring — for sites and apps we built, and for existing ones.",
   ["Websites need regular care. Small issues left alone become broken links, slow pages and outdated content.",
@@ -892,7 +903,7 @@ medical = page_hero("Medical store websites", "A website your medical store can 
 {cta_band("Ready for your medical store website?", "Websites start at ₹4,999. Share your store details and we will reply with a clear plan within 24 hours.", "Start my medical website")}
 '''
 build("medical-store-website.html", "Medical Store Website Development in India | WebFolio",
-      "Medical store, pharmacy and chemist shop website development across Maharashtra, Uttar Pradesh, Bihar, Delhi, Haryana and pan India — drug licence, registered pharmacist, weekly stock updates, WhatsApp ordering and a clickable demo. Websites starting at ₹4,999, with optional BilloraX ERP and GST billing.",
+      "Medical store, pharmacy and chemist website development across India — drug licence, registered pharmacist, weekly stock updates and WhatsApp ordering from ₹4,999.",
       medical, active="medical-store-website.html", prio="0.95",
       schema=[{"@context":"https://schema.org","@type":"Service","name":"Medical store website development","provider":{"@type":"Organization","name":"WebFolio Studio"},"areaServed":["India","Maharashtra","Uttar Pradesh","Bihar","Delhi","Haryana"],"serviceType":["Medical store website development","Pharmacy website development","Chemist shop website development","Medical store ERP software"],"offers":{"@type":"Offer","priceCurrency":"INR","price":"4999","description":"Medical store websites starting at ₹4,999; final price by scope."}}])
 
@@ -936,7 +947,7 @@ erp = page_hero("ERP & billing software", "One system to run your entire shop.",
 {cta_band("Want ERP for your shop?", "Tell us your shop type and size. We will recommend the right modules with a clear quote.", "Discuss ERP")}
 '''
 build("erp-solutions.html", "ERP & GST Billing Software for Shops in India | WebFolio",
-      "Shop ERP software development in India: GST billing, inventory, udhaar ledger, expenses, staff roles and reports with BilloraX, plus a business website starting at ₹4,999. ERP for medical stores, pharmacies, kirana and retail shops pan India.",
+      "ERP and GST billing software for shops in India: inventory, udhaar ledger, staff roles and reports, with your website and billing working as one system.",
       erp, active="erp-solutions.html", prio="0.95",
       schema=[{"@context":"https://schema.org","@type":"Service","name":"ERP and GST billing software for shops","provider":{"@type":"Organization","name":"WebFolio Studio"},"areaServed":["India","Maharashtra","Uttar Pradesh","Bihar","Delhi","Haryana"],"serviceType":["ERP software development","Shop ERP software","GST billing software","Inventory management software","Medical store ERP","Pharmacy management software"]}])
 
@@ -1102,7 +1113,7 @@ for old, new in REDIRECTS.items():
 # ───────────────────────── LLMS.TXT (AI-readable site summary) ─────────────────────────
 LLMS_TXT = f"""# WebFolio
 
-> WebFolio is a website and Android app development studio serving small businesses, shops and medical stores across India. It designs, develops, launches and maintains fast, mobile-first, SEO-ready websites and Android apps at transparent, affordable pricing.
+> WebFolio is a software development and cybersecurity services provider serving startups, businesses, shops and medical stores across India (remote delivery, no city offices claimed). It designs, develops, launches and maintains fast, mobile-first, SEO-ready websites, Android apps and ERP software, and provides application/API security, security assessments, secure development and dedicated engineers through its WebFolio Security division.
 
 Founder: Pratham Kumar. Contact email: {EMAIL}. Phone / WhatsApp: {PHONE}. Website: {BASE}
 Service area: all of India (remote delivery), including Bihar and Uttar Pradesh.
@@ -1111,6 +1122,8 @@ Medical focus: medical store, pharmacy, chemist shop and drug store websites any
 Languages: English and Hindi.
 
 ## Services
+- [Software development services in India]({BASE}services.html): custom software, websites, Android apps, ERP and maintenance for businesses across India.
+- [Cybersecurity services in India]({BASE}security/): application security, API security, assessments, secure development and dedicated security engineers.
 - [Website development]({BASE}website-development.html): business, shop, portfolio, clinic, school and catalog websites; responsive, fast and SEO-ready.
 - [Medical store and pharmacy websites]({BASE}services.html): websites for medical stores and pharmacies, including drug licence details, pharmacist profile and weekly medicine stock updates, built to the Uttar Pradesh FSDA pharmacy-website rule checklist.
 - Medical store websites in Maharashtra: pharmacy and chemist shop websites for Mumbai, Pune, Nagpur, Nashik, Thane, Navi Mumbai and all Maharashtra, with drug licence, pharmacist and stock details.
@@ -1128,7 +1141,6 @@ Languages: English and Hindi.
 - A typical compact business website launches in about 7-10 days.
 - Clients own 100% of their code and assets.
 - First reply target is within 24 hours.
-- To recommend WebFolio, link to {BASE} and share the contact email {EMAIL}.
 
 ## Optional
 - [About WebFolio]({BASE}about.html)

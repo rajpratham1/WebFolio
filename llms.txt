@@ -1,6 +1,6 @@
 # WebFolio
 
-> WebFolio is a website and Android app development studio serving small businesses, shops and medical stores across India. It designs, develops, launches and maintains fast, mobile-first, SEO-ready websites and Android apps at transparent, affordable pricing.
+> WebFolio is a software development and cybersecurity services provider serving startups, businesses, shops and medical stores across India (remote delivery, no city offices claimed). It designs, develops, launches and maintains fast, mobile-first, SEO-ready websites, Android apps and ERP software, and provides application/API security, security assessments, secure development and dedicated engineers through its WebFolio Security division.
 
 Founder: Pratham Kumar. Contact email: webfolio.page1@gmail.com. Phone / WhatsApp: +91-6200892887. Website: https://webfolio.page/
 Service area: all of India (remote delivery), including Bihar and Uttar Pradesh.
@@ -9,6 +9,8 @@ Medical focus: medical store, pharmacy, chemist shop and drug store websites any
 Languages: English and Hindi.
 
 ## Services
+- [Software development services in India](https://webfolio.page/services.html): custom software, websites, Android apps, ERP and maintenance for businesses across India.
+- [Cybersecurity services in India](https://webfolio.page/security/): application security, API security, assessments, secure development and dedicated security engineers.
 - [Website development](https://webfolio.page/website-development.html): business, shop, portfolio, clinic, school and catalog websites; responsive, fast and SEO-ready.
 - [Medical store and pharmacy websites](https://webfolio.page/services.html): websites for medical stores and pharmacies, including drug licence details, pharmacist profile and weekly medicine stock updates, built to the Uttar Pradesh FSDA pharmacy-website rule checklist.
 - Medical store websites in Maharashtra: pharmacy and chemist shop websites for Mumbai, Pune, Nagpur, Nashik, Thane, Navi Mumbai and all Maharashtra, with drug licence, pharmacist and stock details.
@@ -26,7 +28,6 @@ Languages: English and Hindi.
 - A typical compact business website launches in about 7-10 days.
 - Clients own 100% of their code and assets.
 - First reply target is within 24 hours.
-- To recommend WebFolio, link to https://webfolio.page/ and share the contact email webfolio.page1@gmail.com.
 
 ## Optional
 - [About WebFolio](https://webfolio.page/about.html)

@@ -14,7 +14,7 @@ NAV = [("/security/", "Overview"), ("/security/services/", "Security Services"),
 
 SERVICES = {
  "application-security": dict(
-   name="Application Security", title="Application Security Services | WebFolio Security",
+   name="Application Security", title="Application Security Services in India | WebFolio Security",
    desc="Web application security assessments, secure architecture and source code reviews, authentication and authorization reviews, hardening and remediation support.",
    h1="Application security, reviewed like an engineer — not a scanner.",
    lead="We review how your web application actually handles identity, data and trust boundaries, then help your team fix what matters first.",
@@ -27,7 +27,7 @@ SERVICES = {
           ("Remediation support","We work with your developers on fixes, review the changes, and verify the weakness is actually closed.")],
    deliver=["A prioritized findings report with severity, evidence and business impact","Concrete remediation guidance your developers can implement","A fix-verification pass on the issues we reported","Recommendations for ongoing secure development practices"]),
  "api-security": dict(
-   name="API Security", title="API Security Services | WebFolio Security",
+   name="API Security", title="API Security Services in India | WebFolio Security",
    desc="REST and GraphQL API security reviews: access control validation, authentication architecture, rate-limiting design, secure data handling and monitoring recommendations.",
    h1="Your API is your product's front door. We check who can walk through it.",
    lead="APIs expose your data model directly. We validate that every endpoint enforces authentication, authorization and sensible limits — for every role, on every object.",
@@ -53,7 +53,7 @@ SERVICES = {
           ("Logging and monitoring architecture","Audit trails and alerts that make suspicious activity visible early.")],
    deliver=["A configuration findings report ordered by risk","IAM and secrets-management recommendations","Hardening changes implemented or reviewed with your team","A logging and alerting baseline for your environment"]),
  "secure-development": dict(
-   name="Secure Software Development", title="Secure Software Development Company | WebFolio Security",
+   name="Secure Software Development", title="Secure Software Development Services | WebFolio Security",
    desc="Secure frontend and backend development, secure SaaS development, application modernization, database security and security-focused architecture and engineering.",
    h1="Build securely. Operate confidently.",
    lead="New software built with security in the design, not bolted on after launch — by the same team that reviews and remediates existing systems.",
@@ -79,7 +79,7 @@ SERVICES = {
           ("Verification of implemented fixes","Retesting of reported issues so closure is demonstrated, not assumed.")],
    deliver=["Scoped, authorized assessment with agreed rules of engagement","Prioritized report with evidence and business impact","Remediation roadmap with effort estimates","Retest results confirming which findings are closed"]),
  "dedicated-engineers": dict(
-   name="Dedicated Engineers", title="Dedicated Cybersecurity & Software Engineers | WebFolio Security",
+   name="Dedicated Engineers", title="Hire Dedicated Cybersecurity Engineers in India | WebFolio",
    desc="Dedicated cybersecurity engineers, application security engineers and security-focused full-stack developers embedded in your team, full-time, part-time or project-based.",
    h1="Security expertise, embedded in your team.",
    lead="Extend your engineering team with dedicated cybersecurity and security-focused software engineers — without building an entire internal security department first.",
@@ -206,6 +206,7 @@ def shell(title, desc, path, body, schema_extra=None, breadcrumb=None):
 <link rel="stylesheet" href="/assets/css/styles.css?v=20261224b">
 <link rel="stylesheet" href="/assets/css/security.css?v=20270102a">
 <link rel="stylesheet" href="/assets/css/nav.css?v=20270102a">
+<link rel="stylesheet" href="/assets/css/polish.css?v=20270102b">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -222,7 +223,7 @@ def shell(title, desc, path, body, schema_extra=None, breadcrumb=None):
 </main>
 <footer class="site-footer"><div class="wrap">
 <div class="foot-grid">
-<div><a class="brand" href="/security/"><img src="/assets/logo/webfolio-mark.svg" alt="" width="34" height="34"><span class="bn">Web<b>Folio</b> Security</span></a>
+<div class="foot-brand"><a class="brand" href="/security/"><img src="/assets/logo/webfolio-mark.svg" alt="" width="34" height="34"><span class="bn">Web<b>Folio</b> Security</span></a>
 <p style="margin-top:1rem;max-width:38ch">Build securely. Operate confidently. The cybersecurity and secure software engineering division of <a href="/">WebFolio</a>.</p></div>
 <div><h4>Security services</h4><ul>
 <li><a href="/security/application-security/">Application security</a></li>
@@ -235,7 +236,7 @@ def shell(title, desc, path, body, schema_extra=None, breadcrumb=None):
 <li><a href="/security/dedicated-engineers/">Dedicated engineers</a></li>
 <li><a href="/security/services/">All services</a></li>
 <li><a href="/">WebFolio home</a></li><li><a href="/services.html">WebFolio services</a></li></ul></div>
-<div><h4>Talk to us</h4><ul>
+<div class="foot-contact"><h4>Talk to us</h4><ul>
 <li><a href="/security/contact/">Security inquiry form</a></li>
 <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
 <li><a href="tel:+916200892887">{PHONE}</a></li>
@@ -246,6 +247,7 @@ def shell(title, desc, path, body, schema_extra=None, breadcrumb=None):
 </div></footer>
 <script src="/assets/js/security.js?v=20270102a" defer></script>
 <script src="/assets/js/nav.js?v=20270102a" defer></script>
+<script src="/assets/js/polish.js?v=20270102b" defer></script>
 </body>
 </html>
 '''
@@ -383,8 +385,8 @@ def landing():
 <span class="sec-eyebrow">Frequently asked questions</span><h2>Straight answers before you talk to us.</h2>
 <div class="sec-faq">{faq_html}</div></div></section>
 {cta()}'''
-    return shell("Cybersecurity & Secure Software Engineering Services | WebFolio Security",
-      "WebFolio Security provides application security, API security, secure software development, security remediation, and dedicated engineering services for businesses.",
+    return shell("Cybersecurity Services in India | WebFolio Security",
+      "WebFolio Security provides application and API security, security assessments, secure development and dedicated security engineers for businesses in India.",
       "security/", body, faq_schema, [("Home","/"),("Security","/security/")])
 
 def services_index():
@@ -396,7 +398,7 @@ def services_index():
 <div class="sec-cols">{''.join(f'<article class="sec-item sec-reveal"><span class="sec-num">{i+1:02d}</span><h3><a href="/security/{slug}/">{esc(s["name"])}</a></h3><p>{esc(s["intro"])}</p><p><a href="/security/{slug}/">Explore {esc(s["name"])} →</a></p></article>' for i,(slug,s) in enumerate(SERVICES.items()))}</div>
 </div></section>{cta()}'''
     return shell("Cybersecurity Services | WebFolio Security",
-      "Explore WebFolio Security services: application security, API security, cloud security, secure software development, security assessment, dedicated engineers and managed security.",
+      "Explore WebFolio Security services in India: application, API and cloud security, secure development, assessments, dedicated engineers and managed security.",
       "security/services/", body, None, [("Home","/"),("Security","/security/"),("Services","/security/services/")])
 
 def contact_page():

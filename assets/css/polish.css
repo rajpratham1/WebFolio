@@ -1,0 +1,86 @@
+/* Final production polish: compact footer, rotational/interactive motion,
+   responsive guards. Loaded last; theme-aware via existing variables. */
+
+/* ── Footer: balanced multi-column, compact two-column on mobile ── */
+.site-footer{padding:3.2rem 0 1.6rem}
+.foot-grid{grid-template-columns:1.5fr repeat(4,minmax(0,1fr));gap:2rem}
+.foot-grid>div{min-width:0}
+.foot-grid h4{margin-bottom:.75rem}
+.foot-grid ul{gap:.45rem}
+.foot-grid li{line-height:1.35}
+.foot-grid a{display:inline-block;padding:.14rem 0;transition:color .16s ease,transform .16s ease}
+.foot-grid a:hover{transform:translateX(3px)}
+.foot-brand p{margin-top:.8rem;max-width:34ch}
+.foot-bottom{margin-top:2.2rem;padding-top:1.1rem}
+@media (max-width:1024px){.foot-grid{grid-template-columns:1.4fr repeat(2,minmax(0,1fr));row-gap:1.8rem}}
+@media (max-width:640px){
+  .site-footer{margin-top:2rem;padding:2.2rem 0 1.2rem}
+  .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.4rem;row-gap:1.5rem}
+  .foot-brand{grid-column:1/-1}
+  .foot-brand p{margin-top:.6rem;max-width:52ch;font-size:.95rem}
+  .foot-contact{grid-column:1/-1}
+  .foot-contact ul{display:flex;flex-wrap:wrap;gap:.35rem 1.3rem}
+  .foot-grid h4{font-size:.74rem;margin-bottom:.55rem}
+  .foot-grid ul{gap:.3rem}
+  .foot-grid a{padding:.3rem 0;font-size:.95rem;overflow-wrap:anywhere}
+  .foot-bottom{margin-top:1.6rem;padding-top:1rem;gap:.4rem 1rem;font-size:.84rem}
+}
+@media (max-width:340px){.foot-grid{column-gap:1rem}.foot-grid a{font-size:.9rem}}
+
+/* ── Rotational accents (decorative only, paused offscreen via .anim-paused) ── */
+@keyframes wf-orbit{to{transform:rotate(360deg)}}
+@keyframes wf-orbit-rev{to{transform:rotate(-360deg)}}
+.hero .stage::before,.hero .stage::after{content:"";position:absolute;border-radius:50%;pointer-events:none;
+  border:1.5px dashed color-mix(in srgb,var(--a) 45%,transparent)}
+.hero .stage::before{width:340px;height:340px;right:-70px;top:-70px;animation:wf-orbit 46s linear infinite}
+.hero .stage::after{width:230px;height:230px;right:-15px;top:-15px;border-color:color-mix(in srgb,var(--c) 40%,transparent);
+  animation:wf-orbit-rev 34s linear infinite}
+.sec-hero{position:relative;overflow:hidden}
+.sec-hero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-160px;top:-190px;
+  border:1.5px dashed color-mix(in srgb,var(--a) 38%,transparent);pointer-events:none;animation:wf-orbit 60s linear infinite}
+.card .icon,.sec-item .sec-num{transition:transform .3s cubic-bezier(.16,.84,.24,1)}
+.card:hover .icon{transform:rotate(-8deg) scale(1.08)}
+.anim-paused,.anim-paused *{animation-play-state:paused!important}
+
+/* ── Interactive cards: cursor spotlight (desktop, JS sets --mx/--my) ── */
+@media (hover:hover) and (pointer:fine){
+  .card{position:relative}
+  .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+    transition:opacity .26s ease;
+    background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--a) 13%,transparent),transparent 65%)}
+  .card:hover::after{opacity:1}
+  .app-card,.partner-card{transform-style:preserve-3d;will-change:auto}
+  .btn .arr,.btn-row .btn{gap:.45rem}
+}
+/* Animated arrow nudge on text links ending in → handled by transform on hover */
+a{transition:color .16s ease}
+
+/* ── Section divider line-draw + image reveal ── */
+.section-head .eyebrow{position:relative}
+.section-head.reveal .eyebrow::after{content:"";position:absolute;left:0;bottom:-.45rem;height:2px;width:100%;
+  background:var(--a);transform:scaleX(0);transform-origin:left;transition:transform .65s cubic-bezier(.16,.84,.24,1) .15s}
+.section-head.reveal.in .eyebrow::after{transform:scaleX(1)}
+.section-head.center .eyebrow::after{transform-origin:center}
+img{max-width:100%}
+
+/* ── Responsive guards: no horizontal overflow at any width ── */
+html,body{overflow-x:clip}
+.wrap{max-width:min(1240px,100% - 2.5rem)}
+@media (min-width:2000px){.wrap{max-width:1400px}}
+@media (max-width:480px){
+  .section{padding-block:3rem}
+  .btn-row .btn{flex:1 1 auto;justify-content:center;text-align:center}
+  h1{overflow-wrap:break-word}
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+@media (max-width:360px){.wrap{max-width:100% - 1.6rem}.hero-stats{gap:1rem 1.4rem}}
+
+/* ── Page transition: subtle fade-in, no delay ── */
+@keyframes wf-page-in{from{opacity:0}to{opacity:1}}
+main{animation:wf-page-in .28s ease both}
+
+@media (prefers-reduced-motion:reduce){
+  .hero .stage::before,.hero .stage::after,.sec-hero::after,main{animation:none!important}
+  .card:hover .icon,.foot-grid a:hover{transform:none}
+  .card::after{display:none}
+}
