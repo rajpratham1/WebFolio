@@ -155,7 +155,24 @@ def shell(title, desc, path, body, schema_extra=None, breadcrumb=None):
         ld.append({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
             {"@type":"ListItem","position":i+1,"name":n,"item":BASE+u.lstrip("/")} for i,(n,u) in enumerate(breadcrumb)]})
     if schema_extra: ld.extend(schema_extra)
-    links = "".join(f'<a href="{h}">{l}</a>' for h,l in NAV)
+    chev = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    svc = [("/security/services/","All security services","The full service catalogue"),
+           ("/security/application-security/","Application security","Web app reviews and hardening"),
+           ("/security/api-security/","API security","REST and GraphQL access control"),
+           ("/security/cloud-security/","Cloud security","Configuration, IAM and secrets"),
+           ("/security/security-assessment/","Security assessment","Authorized testing and remediation"),
+           ("/security/secure-development/","Secure development","Software built secure by design"),
+           ("/security/managed-security/","Managed security","Ongoing reviews and maintenance")]
+    def cur(h): return ' class="active" aria-current="page"' if h == path else ""
+    svc_items = "".join(f'<a href="{h}"{cur(h)}><span>{t}</span><small>{d}</small></a>' for h,t,d in svc)
+    svc_active = " active" if any(h == path for h,_,_ in svc) else ""
+    links = (f'<a href="/security/"{cur("/security/")}>Overview</a>'
+             f'<div class="nav-item has-dropdown"><button class="nav-trigger{svc_active}" type="button" aria-expanded="false" aria-controls="dd-sec-services">Services{chev}</button>'
+             f'<div class="dropdown" id="dd-sec-services"><div class="dd-head">Security services</div>{svc_items}</div></div>'
+             f'<a href="/security/dedicated-engineers/"{cur("/security/dedicated-engineers/")}>Dedicated Engineers</a>'
+             f'<a href="/security/#approach">Our Approach</a>'
+             f'<a href="/">WebFolio</a>'
+             f'<a href="/security/contact/"{cur("/security/contact/")}>Contact</a>')
     crumbs = ""
     if breadcrumb and len(breadcrumb) > 1:
         parts = []
@@ -188,13 +205,14 @@ def shell(title, desc, path, body, schema_extra=None, breadcrumb=None):
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/styles.css?v=20261224b">
 <link rel="stylesheet" href="/assets/css/security.css?v=20270102a">
+<link rel="stylesheet" href="/assets/css/nav.css?v=20270102a">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap nav">
-<a class="brand" href="/security/" aria-label="WebFolio Security home"><img src="/assets/logo/webfolio-mark.svg" alt="" width="34" height="34"><span class="bn">Web<b>Folio</b> Security</span></a>
-<nav class="nav-links" id="navLinks" aria-label="Security">{links}<a class="btn" href="/security/contact/">Discuss Your Security Needs</a></nav>
+<a class="brand brand-sec" href="/security/" aria-label="WebFolio Security home"><img src="/assets/logo/webfolio-mark.svg" alt="" width="34" height="34"><span class="bn">Web<b>Folio</b> <span class="bn-sub">Security</span></span></a>
+<nav class="nav-links" id="navLinks" aria-label="Security">{links}<a class="btn" href="/security/contact/">Discuss security needs</a></nav>
 <button class="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span><span class="theme-label">Theme</span></button>
 <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
 </div></header>
@@ -227,6 +245,7 @@ def shell(title, desc, path, body, schema_extra=None, breadcrumb=None):
 <span><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></span></div>
 </div></footer>
 <script src="/assets/js/security.js?v=20270102a" defer></script>
+<script src="/assets/js/nav.js?v=20270102a" defer></script>
 </body>
 </html>
 '''

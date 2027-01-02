@@ -190,15 +190,57 @@ def head(title, desc, path, schema=None, noindex=False):
 <link rel="stylesheet" href="assets/css/styles.css?v=20261224b">
 <link rel="stylesheet" href="assets/css/premium.css?v=20261228a">
 <link rel="stylesheet" href="assets/css/animations.css?v=20261228e">
+<link rel="stylesheet" href="assets/css/nav.css?v=20270102a">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 {f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GA_ID}");</script>' if GA_ID != "G-XXXXXXXXXX" else ""}
 </head>
 '''
 
+CHEV = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+# (label, [(href, title, description)], pages that mark the group active)
+DROPDOWNS = [
+ ("Services", [("services.html", "All services", "Everything we build and maintain"),
+               ("website-development.html", "Website development", "Business, shop and portfolio websites"),
+               ("medical-store-website.html", "Medical store websites", "Pharmacy sites with licence and stock details"),
+               ("erp-solutions.html", "ERP & billing software", "GST billing, inventory and udhaar ledger"),
+               ("android-app-development.html", "Android app development", "Apps for customers and field teams"),
+               ("maintenance-support.html", "Maintenance & support", "Updates, fixes and ongoing care")]),
+ ("Security", [("security/", "Security overview", "Build securely. Operate confidently."),
+               ("security/application-security/", "Application security", "Web app reviews and hardening"),
+               ("security/api-security/", "API security", "REST and GraphQL access control"),
+               ("security/cloud-security/", "Cloud security", "Configuration, IAM and secrets"),
+               ("security/security-assessment/", "Security assessment", "Authorized testing and remediation"),
+               ("security/secure-development/", "Secure development", "Software built secure by design"),
+               ("security/dedicated-engineers/", "Dedicated engineers", "Security expertise in your team"),
+               ("security/managed-security/", "Managed security", "Ongoing reviews and maintenance")]),
+ ("Company", [("about.html", "About WebFolio", "Who we are and how we work"),
+              ("careers.html", "Careers", "Build with the WebFolio team"),
+              ("faq.html", "FAQ", "Pricing, timelines and ownership"),
+              ("tools.html", "Free tools", "Handy tools for shop owners"),
+              ("contact.html", "Contact", "Talk to us about your project")]),
+]
+
 def header(active):
-    links = "".join(
-        f'<a href="{h}"{" class=\"active\" aria-current=\"page\"" if h == active else ""}>{l}</a>'
-        for h, l in NAV)
+    def plain(href, label):
+        cur = ' class="active" aria-current="page"' if href == active else ""
+        return f'<a href="{href}"{cur}>{label}</a>'
+    parts = [plain("index.html", "Home")]
+    for label, links in DROPDOWNS:
+        group_active = any(h == active for h, _, _ in links)
+        dd_id = "dd-" + label.lower()
+        items = "".join(
+            f'<a href="{h}"{" class=\"active\" aria-current=\"page\"" if h == active else ""}><span>{t}</span><small>{d}</small></a>'
+            for h, t, d in links)
+        align = " align-end" if label == "Company" else ""
+        parts.append(
+            f'<div class="nav-item has-dropdown">'
+            f'<button class="nav-trigger{" active" if group_active else ""}" type="button" aria-expanded="false" aria-controls="{dd_id}">{label}{CHEV}</button>'
+            f'<div class="dropdown{align}" id="{dd_id}"><div class="dd-head">{label}</div>{items}</div></div>')
+        if label == "Security":
+            parts.append(plain("work.html", "Work"))
+            parts.append(plain("pricing.html", "Pricing"))
+    links = "".join(parts)
     return f'''<body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
@@ -249,6 +291,7 @@ FOOTER = f'''</main>
 <script src="assets/js/main.js?v=20261227a"></script>
 <script src="assets/js/premium.js?v=20261228a" defer></script>
 <script src="assets/js/animations.js?v=20261228d" defer></script>
+<script src="assets/js/nav.js?v=20270102a" defer></script>
 </body>
 </html>
 '''

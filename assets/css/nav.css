@@ -1,0 +1,121 @@
+/* WebFolio global navigation + adaptive motion layer.
+   Loaded last on every page (main + Security). Theme-aware via existing vars. */
+:root{--ease:cubic-bezier(.16,.84,.24,1);--dur-micro:160ms;--dur-drop:220ms;--dur-card:260ms;--dur-reveal:560ms;
+  --drop-bg:var(--menu-bg);--drop-shadow:0 24px 60px -24px rgba(0,0,0,.55),0 4px 16px -8px rgba(0,0,0,.35)}
+:root[data-theme=light]{--drop-shadow:0 24px 50px -22px rgba(18,33,58,.35),0 4px 14px -8px rgba(18,33,58,.18)}
+
+/* ── Header shell: stable height, no wrap, no overlap ── */
+.site-header{transition:background var(--dur-card) ease,border-color var(--dur-card) ease,box-shadow var(--dur-card) ease}
+.site-header.scrolled{box-shadow:0 10px 34px -22px rgba(0,0,0,.55)}
+.nav{height:72px;flex-wrap:nowrap;gap:clamp(.6rem,2vw,1.6rem)}
+.brand{flex:0 0 auto;white-space:nowrap;min-width:0}
+.brand .bn{white-space:nowrap}
+.brand-sec{font-size:1.12rem}
+.brand-sec .bn-sub{color:var(--muted);font-weight:600}
+.nav-links{flex:1 1 auto;justify-content:flex-end;flex-wrap:nowrap;gap:.15rem;min-width:0}
+.nav-links>a,.nav-trigger{white-space:nowrap}
+.nav-links .btn{flex:0 0 auto;white-space:nowrap;padding:.62rem 1.2rem;font-size:.94rem}
+.nav .theme-toggle{flex:0 0 auto;width:42px;height:42px;padding:0!important;border-radius:50%}
+.nav .theme-toggle .theme-label{display:none!important}
+
+/* ── Primary items + dropdown triggers ── */
+.nav-item{position:relative;display:flex;align-items:center}
+.nav-trigger{position:relative;display:inline-flex;align-items:center;gap:.32rem;background:none;border:0;cursor:pointer;
+  color:var(--soft);padding:.5rem .8rem;border-radius:999px;font:600 .94rem 'Manrope',sans-serif;
+  transition:background var(--dur-micro) ease,color var(--dur-micro) ease}
+.nav-trigger:hover,.nav-item.open>.nav-trigger{background:var(--card-2);color:var(--text)}
+.nav-trigger .chev{width:11px;height:11px;flex:0 0 auto;transition:transform var(--dur-drop) var(--ease)}
+.nav-item.open>.nav-trigger .chev{transform:rotate(180deg)}
+.nav-trigger::after{content:"";position:absolute;left:1rem;right:1.6rem;bottom:.25rem;height:2px;border-radius:2px;
+  background:var(--a);transform:scaleX(0);transform-origin:center;transition:transform var(--dur-drop) var(--ease)}
+.nav-trigger:hover::after,.nav-item.open>.nav-trigger::after,.nav-trigger.active::after{transform:scaleX(1)}
+.nav-trigger.active{color:var(--a);background:rgba(46,230,193,.1)}
+:root[data-theme=light] .nav-trigger.active{background:rgba(8,127,112,.1)}
+
+/* ── Dropdown panel (desktop) ── */
+.dropdown{position:absolute;top:calc(100% + 10px);left:50%;min-width:300px;max-width:min(360px,92vw);
+  background:var(--drop-bg);border:1px solid var(--line-2);border-radius:18px;padding:.55rem;
+  box-shadow:var(--drop-shadow);opacity:0;visibility:hidden;pointer-events:none;
+  transform:translate(-50%,8px) scale(.985);transform-origin:top center;
+  transition:opacity var(--dur-drop) var(--ease),transform var(--dur-drop) var(--ease),visibility 0s linear var(--dur-drop);z-index:120}
+.dropdown::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px} /* hover bridge, no flicker */
+.nav-item.open>.dropdown{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0) scale(1);
+  transition:opacity var(--dur-drop) var(--ease),transform var(--dur-drop) var(--ease)}
+.dropdown.align-end{left:auto;right:0;transform:translate(0,8px) scale(.985);transform-origin:top right}
+.nav-item.open>.dropdown.align-end{transform:translate(0,0) scale(1)}
+.dropdown a{display:flex;flex-direction:column;gap:.05rem;padding:.6rem .8rem;border-radius:12px;color:var(--text);
+  font-weight:700;font-size:.95rem;line-height:1.3;transition:background var(--dur-micro) ease,transform var(--dur-micro) ease}
+.dropdown a small{font-weight:500;font-size:.83rem;color:var(--muted)}
+.dropdown a:hover{background:var(--card-2);text-decoration:none;transform:translateX(3px)}
+.dropdown a::after{display:none!important}
+.dropdown a.active{color:var(--a);background:rgba(46,230,193,.1)}
+:root[data-theme=light] .dropdown a.active{background:rgba(8,127,112,.1)}
+.dropdown .dd-head{padding:.45rem .8rem .3rem;font:700 .72rem 'Manrope',sans-serif;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted)}
+
+/* ── Desktop from 981px: override the old 1240px hamburger rule ── */
+@media (min-width:981px){
+  .nav-toggle{display:none!important}
+  .nav-links{position:static;flex-direction:row;align-items:center;opacity:1;visibility:visible;transform:none;
+    background:none;backdrop-filter:none;border:0;padding:0;max-height:none;overflow:visible}
+  .nav .theme-toggle{margin-left:.4rem!important}
+}
+@media (min-width:981px) and (max-width:1120px){
+  .nav-links>a,.nav-trigger{padding:.5rem .55rem;font-size:.9rem}
+  .nav-links .btn{padding:.58rem .95rem;font-size:.9rem}
+  .brand{font-size:1.2rem}.brand-sec{font-size:1.02rem}
+}
+
+/* ── Mobile / tablet ≤980px: existing hamburger menu preserved,
+      dropdown groups become in-menu accordions ── */
+@media (max-width:980px){
+  .nav-toggle{display:inline-flex;flex:0 0 auto}
+  .nav-links{position:fixed;inset:72px 0 auto 0;max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;
+    flex-direction:column;align-items:stretch;justify-content:flex-start;gap:.2rem;
+    padding:1rem 4vw calc(1.4rem + env(safe-area-inset-bottom));background:var(--menu-bg);
+    backdrop-filter:blur(18px);border-bottom:1px solid var(--line);
+    transform:translateY(-12px);opacity:0;visibility:hidden;transition:.25s}
+  .nav-links.open{transform:none;opacity:1;visibility:visible}
+  .nav-links>a{padding:.9rem 1rem;font-size:1.02rem}
+  .nav-links .btn{margin:.6rem 0 0;justify-content:center}
+  .nav .theme-toggle{margin-left:auto!important}
+  .brand{flex:0 1 auto}
+  .nav-item{display:block}
+  .nav-trigger{width:100%;justify-content:space-between;padding:.9rem 1rem;font-size:1.02rem;border-radius:14px;text-align:left}
+  .nav-trigger::after{display:none}
+  .dropdown{position:static;min-width:0;max-width:none;transform:none;background:none;border:0;box-shadow:none;
+    padding:0 0 .3rem .9rem;opacity:1;visibility:visible;pointer-events:auto;display:none;transition:none}
+  .dropdown::before{display:none}
+  .nav-item.open>.dropdown{display:block;animation:dd-mobile-in var(--dur-drop) var(--ease) both}
+  .dropdown a{padding:.62rem .8rem;font-size:.98rem}
+  .dropdown a:hover{transform:none}
+  .dropdown .dd-head{display:none}
+}
+@keyframes dd-mobile-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* ── Motion refinement: transform/opacity only, no blur reveals ── */
+.reveal{filter:none;transform:translateY(26px);transition:opacity var(--dur-reveal) ease var(--reveal-delay,0ms),transform var(--dur-reveal) var(--ease) var(--reveal-delay,0ms)}
+.reveal.in{opacity:1;transform:none}
+.no-js .reveal{opacity:1;transform:none}
+.card,.step,.sec-step,.sec-item{transition:transform var(--dur-card) var(--ease),border-color var(--dur-card) ease,box-shadow var(--dur-card) ease,background var(--dur-card) ease}
+.sec-item:hover{transform:translateX(4px)}
+.btn{transition:transform var(--dur-micro) ease,box-shadow var(--dur-card) ease,background var(--dur-card) ease,color var(--dur-card) ease,border-color var(--dur-card) ease}
+.btn:active{transform:translateY(0) scale(.985)}
+.sec-diagram svg line{stroke-dasharray:3 3;animation:sec-flow 1.6s linear infinite}
+.sec-diagram svg rect{transition:stroke var(--dur-card) ease}
+.sec-diagram:hover svg rect{stroke:var(--a)}
+@keyframes sec-flow{to{stroke-dashoffset:-6}}
+.sec-faq details[open] p{animation:faq-reveal .3s var(--ease) both}
+.faq details[open] p{animation:faq-reveal .3s var(--ease) both}
+
+@media (hover:none){
+  .card:hover,.step:hover,.sec-item:hover{transform:none}
+  .dropdown a:hover{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .dropdown,.nav-trigger .chev,.nav-trigger::after,.reveal,.card,.step,.sec-step,.sec-item,.btn{transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .sec-diagram svg line{animation:none}
+  .nav-item.open>.dropdown{animation:none}
+  html{scroll-behavior:auto}
+}
